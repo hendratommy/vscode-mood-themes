@@ -1,0 +1,36 @@
+name: PR title
+
+# Required check: pr-title. The job id and name must stay equal to it, and
+# this workflow must not gain a paths: filter.
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  pr-title:
+    name: pr-title
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Check the title is a Conventional Commit
+        # The title is untrusted input: it reaches the shell only through env.
+        # The bot exemption keys on the PR author, not the actor: an owner's
+        # "Update branch" click makes the owner the actor of a Dependabot PR.
+        # Only GitHub Apps have logins ending in [bot].
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          case "$AUTHOR" in
+            *'[bot]') node .github/scripts/check-pr-title.mjs "$PR_TITLE" --max-length 120 ;;
+            *) node .github/scripts/check-pr-title.mjs "$PR_TITLE" ;;
+          esac

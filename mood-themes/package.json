@@ -1,0 +1,53 @@
+{
+  "name": "mood-themes",
+  "displayName": "Mood Themes",
+  "description": "Twelve colour themes named for their moods, built from traditional Japanese colour combinations.",
+  "version": "0.5.0",
+  "publisher": "hendratommy",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hendratommy/vscode-mood-themes.git"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "color theme",
+    "mood",
+    "japanese colors",
+    "dark",
+    "light"
+  ],
+  "scripts": {
+    "build": "node scripts/build-themes.mjs",
+    "check": "node scripts/check-contrast.mjs && node scripts/check-licensing.mjs && node scripts/gen-docs.mjs --check && node scripts/gen-iterm.mjs --check",
+    "gen:docs": "node scripts/gen-docs.mjs --write",
+    "gen:iterm": "node scripts/gen-iterm.mjs --write",
+    "test": "node --test scripts/check-licensing.test.mjs scripts/gen-docs.test.mjs scripts/gen-iterm.test.mjs scripts/themes.test.mjs ../.github/scripts/check-pr-title.test.mjs ../.github/scripts/governance.test.mjs",
+    "package": "npm run build && npm run check && vsce package"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1"
+  },
+  "contributes": {
+    "themes": [
+      { "label": "Mood Dark Afterglow", "uiTheme": "vs-dark", "path": "./themes/dark-afterglow-color-theme.json" },
+      { "label": "Mood Dark Lantern", "uiTheme": "vs-dark", "path": "./themes/dark-lantern-color-theme.json" },
+      { "label": "Mood Dark Harbour", "uiTheme": "vs-dark", "path": "./themes/dark-harbour-color-theme.json" },
+      { "label": "Mood Dark Ember", "uiTheme": "vs-dark", "path": "./themes/dark-ember-color-theme.json" },
+      { "label": "Mood Dark Study", "uiTheme": "vs-dark", "path": "./themes/dark-study-color-theme.json" },
+      { "label": "Mood Dark Persimmon", "uiTheme": "vs-dark", "path": "./themes/dark-persimmon-color-theme.json" },
+      { "label": "Mood Light Hearth", "uiTheme": "vs", "path": "./themes/light-hearth-color-theme.json" },
+      { "label": "Mood Light Inkwell", "uiTheme": "vs", "path": "./themes/light-inkwell-color-theme.json" },
+      { "label": "Mood Light Dyehouse", "uiTheme": "vs", "path": "./themes/light-dyehouse-color-theme.json" },
+      { "label": "Mood Light Harvest", "uiTheme": "vs", "path": "./themes/light-harvest-color-theme.json" },
+      { "label": "Mood Light Wisteria", "uiTheme": "vs", "path": "./themes/light-wisteria-color-theme.json" },
+      { "label": "Mood Light Meadow", "uiTheme": "vs", "path": "./themes/light-meadow-color-theme.json" }
+    ]
+  }
+}

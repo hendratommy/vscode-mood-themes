@@ -1,0 +1,20 @@
+theme:
+  - changed-files:
+      - any-glob-to-any-file:
+          - mood-themes/scripts/palettes.json
+          - mood-themes/themes/**
+          - screenshots/**
+          - iterm2/**
+
+documentation:
+  - changed-files:
+      - any-glob-to-any-file:
+          - '**/*.md'
+          - docs/**
+
+tooling:
+  - changed-files:
+      - any-glob-to-any-file:
+          - .github/**
+          - tools/**
+          - mood-themes/scripts/**

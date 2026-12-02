@@ -1,0 +1,13 @@
+{
+  "name": "mood-themes-screenshots",
+  "private": true,
+  "description": "Renders each theme headlessly in VS Code for the Web and saves screenshots for the README.",
+  "type": "module",
+  "scripts": {
+    "shoot": "node shoot.mjs"
+  },
+  "dependencies": {
+    "@vscode/test-web": "^0.0.81",
+    "playwright": "^1.65.1"
+  }
+}

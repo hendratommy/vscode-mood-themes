@@ -1,0 +1,24 @@
+name: Bug
+description: Something renders or behaves wrongly in a theme or the tooling.
+labels: [bug]
+body:
+  - type: input
+    id: theme
+    attributes:
+      label: Theme(s)
+      description: Which theme labels are affected, or "tooling".
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happens
+      description: Steps, the file or view involved, and a screenshot if useful.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen
+    validations:
+      required: true

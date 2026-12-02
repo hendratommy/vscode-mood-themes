@@ -1,0 +1,20 @@
+{
+  "name": "Dark Afterglow",
+  "type": "dark",
+  "plate": 276,
+  "semanticHighlighting": true,
+  "palette": [
+    { "name": "Eosine Pink", "hex": "#F37F94" },
+    { "name": "Seashell Pink", "hex": "#FDD4BD" },
+    { "name": "Yellow Green", "hex": "#AFD472" },
+    { "name": "Black", "hex": "#111314" }
+  ],
+  "colors": {
+    "editor.background": "#111314",
+    "statusBar.background": "#F37F94"
+  },
+  "contrast": { "keyword": 7.34, "comment": 4.66 },
+  "exceptions": [],
+  "published": false,
+  "notes": null
+}

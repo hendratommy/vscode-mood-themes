@@ -1,0 +1,33 @@
+/* Palette 276 as CSS custom properties */
+@import url("fonts.css");
+
+:root {
+  --eosine-pink: #f37f94;
+  --seashell-pink: #fdd4bd;
+  --yellow-green: #afd472;
+  --black: #111314;
+}
+
+body,
+.editor > .line:not(.current) {
+  background: var(--black);
+  color: var(--seashell-pink);
+  font: 14px/1.5 "JetBrains Mono", monospace;
+}
+
+#status-bar[data-mode="dark"]::before {
+  content: "\2713";
+  background-color: var(--eosine-pink);
+  padding: 0 calc(1rem + 2px);
+}
+
+a:hover {
+  color: var(--yellow-green) !important;
+  text-decoration: underline;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --black: #ffefae;
+  }
+}

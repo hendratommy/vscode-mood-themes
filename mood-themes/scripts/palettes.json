@@ -1,0 +1,940 @@
+{
+  "themes": [
+    {
+      "family": "plate",
+      "id": "D1",
+      "name": "Mood Dark Afterglow",
+      "type": "dark",
+      "plate": 276,
+      "source": {
+        "title": "Eosine Pink & Seashell Pink +2",
+        "url": "https://colorcombinations.org/palettes/wada-276-eosine-pink-seashell-pink/"
+      },
+      "palette": [
+        [
+          "Eosine Pink",
+          "#F37F94"
+        ],
+        [
+          "Seashell Pink",
+          "#FDD4BD"
+        ],
+        [
+          "Yellow Green",
+          "#AFD472"
+        ],
+        [
+          "Black",
+          "#111314"
+        ]
+      ],
+      "tokens": {
+        "text": [
+          "#FDD4BD",
+          "normal"
+        ],
+        "keyword": [
+          "#F37F94",
+          "bold"
+        ],
+        "string": [
+          "#AFD472",
+          "normal"
+        ],
+        "function": [
+          "#FDD4BD",
+          "bold"
+        ],
+        "number": [
+          "#F37F94",
+          "normal"
+        ],
+        "type": [
+          "#AFD472",
+          "italic"
+        ],
+        "comment": [
+          "#907B6F",
+          "italic"
+        ]
+      },
+      "ui": {
+        "background": "#111314",
+        "sidebar": "#1D1F20",
+        "activity": "#131415",
+        "border": "#34302D",
+        "lineHighlight": {
+          "mode": "fill",
+          "color": "#F37F941A"
+        },
+        "selection": "#F37F943D",
+        "statusBar": "#F37F94",
+        "statusBarText": "#111314",
+        "indicator": "#F37F94"
+      },
+      "exceptions": [],
+      "acceptedPairs": [],
+      "terminal": {
+        "preset": "Mood Dark Afterglow",
+        "yellow": "#EBB64A",
+        "blue": "#6FA0E8",
+        "magenta": "#CB8FD8",
+        "cyan": "#6FCFC8"
+      }
+    },
+    {
+      "id": "D2",
+      "name": "Mood Dark Lantern",
+      "family": "plate",
+      "type": "dark",
+      "plate": 323,
+      "source": {
+        "title": "Cinnamon Buff & Citron Yellow +2",
+        "url": "https://colorcombinations.org/palettes/wada-323-cinnamon-buff-citron-yellow/"
+      },
+      "palette": [
+        [
+          "Cinnamon Buff",
+          "#FDC57E"
+        ],
+        [
+          "Citron Yellow",
+          "#B2B73E"
+        ],
+        [
+          "Madder Brown",
+          "#762C19"
+        ],
+        [
+          "Black",
+          "#111314"
+        ]
+      ],
+      "tokens": {
+        "text": [
+          "#FFF5E8",
+          "normal"
+        ],
+        "keyword": [
+          "#FDC57E",
+          "bold"
+        ],
+        "string": [
+          "#B2B73E",
+          "normal"
+        ],
+        "function": [
+          "#FDC57E",
+          "normal"
+        ],
+        "number": [
+          "#B2B73E",
+          "normal"
+        ],
+        "type": [
+          "#B2B73E",
+          "italic"
+        ],
+        "comment": [
+          "#86827C",
+          "italic"
+        ]
+      },
+      "ui": {
+        "background": "#111314",
+        "sidebar": "#1D1F20",
+        "activity": "#131415",
+        "border": "#303233",
+        "lineHighlight": {
+          "mode": "fill",
+          "color": "#FDC57E19"
+        },
+        "selection": "#762C1966",
+        "statusBar": "#762C19",
+        "statusBarText": "#FDC57E",
+        "indicator": "#FDC57E"
+      },
+      "exceptions": [],
+      "acceptedPairs": [
+        [
+          "string",
+          "number"
+        ]
+      ]
+    },
+    {
+      "family": "plate",
+      "id": "D3",
+      "name": "Mood Dark Harbour",
+      "type": "dark",
+      "plate": 255,
+      "source": {
+        "title": "Raw Sienna & Pyrite Yellow +2",
+        "url": "https://colorcombinations.org/palettes/wada-255-raw-sienna-pyrite-yellow/"
+      },
+      "palette": [
+        [
+          "Raw Sienna",
+          "#BB7125"
+        ],
+        [
+          "Pyrite Yellow",
+          "#CAB356"
+        ],
+        [
+          "Calamine Blue",
+          "#78CDD0"
+        ],
+        [
+          "Black",
+          "#111314"
+        ]
+      ],
+      "tokens": {
+        "text": [
+          "#DFE3E3",
+          "normal"
+        ],
+        "keyword": [
+          "#BB7125",
+          "bold"
+        ],
+        "string": [
+          "#CAB356",
+          "normal"
+        ],
+        "function": [
+          "#78CDD0",
+          "normal"
+        ],
+        "number": [
+          "#BB7125",
+          "normal"
+        ],
+        "type": [
+          "#78CDD0",
+          "italic"
+        ],
+        "comment": [
+          "#7C7F80",
+          "italic"
+        ]
+      },
+      "ui": {
+        "background": "#111314",
+        "sidebar": "#1D1F20",
+        "activity": "#131415",
+        "border": "#303233",
+        "lineHighlight": {
+          "mode": "border",
+          "color": "#78CDD000",
+          "border": "#303233"
+        },
+        "selection": "#78CDD038",
+        "statusBar": "#BB7125",
+        "statusBarText": "#111314",
+        "indicator": "#BB7125"
+      },
+      "exceptions": [],
+      "acceptedPairs": []
+    },
+    {
+      "id": "D4",
+      "name": "Mood Dark Ember",
+      "family": "plate",
+      "type": "dark",
+      "plate": 298,
+      "source": {
+        "title": "Raw Sienna & Lemon Yellow +2",
+        "url": "https://colorcombinations.org/palettes/wada-298-raw-sienna-lemon-yellow/"
+      },
+      "palette": [
+        [
+          "Raw Sienna",
+          "#BB7125"
+        ],
+        [
+          "Lemon Yellow",
+          "#F8ED43"
+        ],
+        [
+          "Peach Red",
+          "#F15A30"
+        ],
+        [
+          "Black",
+          "#111314"
+        ]
+      ],
+      "tokens": {
+        "text": [
+          "#FEFCDD",
+          "normal"
+        ],
+        "keyword": [
+          "#F15A30",
+          "bold"
+        ],
+        "string": [
+          "#BB7125",
+          "normal"
+        ],
+        "function": [
+          "#F8ED43",
+          "normal"
+        ],
+        "number": [
+          "#F15A30",
+          "normal"
+        ],
+        "type": [
+          "#BB7125",
+          "italic"
+        ],
+        "comment": [
+          "#838374",
+          "italic"
+        ]
+      },
+      "ui": {
+        "background": "#111314",
+        "sidebar": "#1D1F20",
+        "activity": "#131415",
+        "border": "#303233",
+        "lineHighlight": {
+          "mode": "fill",
+          "color": "#BB712514"
+        },
+        "selection": "#BB71254D",
+        "statusBar": "#F15A30",
+        "statusBarText": "#111314",
+        "indicator": "#F15A30"
+      },
+      "exceptions": [],
+      "acceptedPairs": []
+    },
+    {
+      "family": "plate",
+      "id": "D5",
+      "name": "Mood Dark Study",
+      "type": "dark",
+      "plate": 279,
+      "source": {
+        "title": "Raw Sienna & Vinaceous Cinnamon +2",
+        "url": "https://colorcombinations.org/palettes/wada-279-raw-sienna-vinaceous-cinnamon/"
+      },
+      "palette": [
+        [
+          "Raw Sienna",
+          "#BB7125"
+        ],
+        [
+          "Vinaceous Cinnamon",
+          "#EEA78C"
+        ],
+        [
+          "Ecru",
+          "#C2AE93"
+        ],
+        [
+          "Dark Tyrian Blue",
+          "#12354E"
+        ]
+      ],
+      "tokens": {
+        "text": [
+          "#E9E6DF",
+          "normal"
+        ],
+        "keyword": [
+          "#EEA78C",
+          "bold"
+        ],
+        "string": [
+          "#C2AE93",
+          "normal"
+        ],
+        "function": [
+          "#EEA78C",
+          "normal"
+        ],
+        "number": [
+          "#BB7125",
+          "bold"
+        ],
+        "type": [
+          "#C2AE93",
+          "italic"
+        ],
+        "comment": [
+          "#8F9CA2",
+          "italic"
+        ]
+      },
+      "ui": {
+        "background": "#12354E",
+        "sidebar": "#0D2638",
+        "activity": "#081924",
+        "border": "#325064",
+        "lineHighlight": {
+          "mode": "border",
+          "color": "#EEA78C00",
+          "border": "#325064"
+        },
+        "selection": "#EEA78C3D",
+        "statusBar": "#BB7125",
+        "statusBarText": "#111314",
+        "indicator": "#BB7125"
+      },
+      "exceptions": [
+        "number"
+      ],
+      "acceptedPairs": []
+    },
+    {
+      "id": "D6",
+      "name": "Mood Dark Persimmon",
+      "family": "plate",
+      "type": "dark",
+      "plate": 256,
+      "source": {
+        "title": "Vinaceous Cinnamon & Orange +2",
+        "url": "https://colorcombinations.org/palettes/wada-256-vinaceous-cinnamon-orange/"
+      },
+      "palette": [
+        [
+          "Vinaceous Cinnamon",
+          "#EEA78C"
+        ],
+        [
+          "Orange",
+          "#F37420"
+        ],
+        [
+          "Dull Viridian Green",
+          "#009465"
+        ],
+        [
+          "Black",
+          "#111314"
+        ]
+      ],
+      "tokens": {
+        "text": [
+          "#FCEFEA",
+          "normal"
+        ],
+        "keyword": [
+          "#F37420",
+          "bold"
+        ],
+        "string": [
+          "#009465",
+          "normal"
+        ],
+        "function": [
+          "#EEA78C",
+          "normal"
+        ],
+        "number": [
+          "#F37420",
+          "normal"
+        ],
+        "type": [
+          "#EEA78C",
+          "italic"
+        ],
+        "comment": [
+          "#87817F",
+          "italic"
+        ]
+      },
+      "ui": {
+        "background": "#111314",
+        "sidebar": "#1D1F20",
+        "activity": "#131415",
+        "border": "#303233",
+        "lineHighlight": {
+          "mode": "border",
+          "color": "#EEA78C00",
+          "border": "#303233"
+        },
+        "selection": "#F374204B",
+        "statusBar": "#009465",
+        "statusBarText": "#111314",
+        "indicator": "#009465"
+      },
+      "exceptions": [],
+      "acceptedPairs": []
+    },
+    {
+      "id": "L1",
+      "name": "Mood Light Hearth",
+      "family": "editorial",
+      "type": "light",
+      "slug": "enji-matsuba",
+      "source": {
+        "title": "Crimson Lake & Pine (臙脂と松葉)",
+        "url": "https://colorcombinations.org/palettes/enji-matsuba/"
+      },
+      "palette": [
+        [
+          "Enji",
+          "#9E2B3D"
+        ],
+        [
+          "Matsuba",
+          "#3B5133"
+        ],
+        [
+          "Kinari",
+          "#F8F4E9"
+        ],
+        [
+          "Kogane",
+          "#D4AF37"
+        ]
+      ],
+      "tokens": {
+        "text": [
+          "#232221",
+          "normal"
+        ],
+        "keyword": [
+          "#9E2B3D",
+          "bold"
+        ],
+        "string": [
+          "#9E2B3D",
+          "normal"
+        ],
+        "function": [
+          "#3B5133",
+          "normal"
+        ],
+        "number": [
+          "#3B5133",
+          "bold"
+        ],
+        "type": [
+          "#3B5133",
+          "italic"
+        ],
+        "comment": [
+          "#6A6864",
+          "italic"
+        ]
+      },
+      "ui": {
+        "background": "#F8F4E9",
+        "sidebar": "#EDE9DF",
+        "activity": "#E2DED4",
+        "border": "#DFDCD2",
+        "lineHighlight": {
+          "mode": "fill",
+          "color": "#D4AF3740"
+        },
+        "selection": "#D4AF3773",
+        "statusBar": "#3B5133",
+        "statusBarText": "#F8F4E9",
+        "indicator": "#3B5133"
+      },
+      "exceptions": [],
+      "acceptedPairs": []
+    },
+    {
+      "id": "L2",
+      "name": "Mood Light Inkwell",
+      "family": "editorial",
+      "type": "light",
+      "slug": "kurenai-kon",
+      "source": {
+        "title": "Crimson & Navy (紅と紺)",
+        "url": "https://colorcombinations.org/palettes/kurenai-kon/"
+      },
+      "palette": [
+        [
+          "Kurenai",
+          "#9A2A2A"
+        ],
+        [
+          "Kon",
+          "#1B2A4E"
+        ],
+        [
+          "Gofun",
+          "#F4EEE0"
+        ]
+      ],
+      "tokens": {
+        "text": [
+          "#1B2A4E",
+          "normal"
+        ],
+        "keyword": [
+          "#9A2A2A",
+          "bold"
+        ],
+        "string": [
+          "#9A2A2A",
+          "normal"
+        ],
+        "function": [
+          "#1B2A4E",
+          "bold"
+        ],
+        "number": [
+          "#9A2A2A",
+          "normal"
+        ],
+        "type": [
+          "#1B2A4E",
+          "italic"
+        ],
+        "comment": [
+          "#5C657A",
+          "italic"
+        ]
+      },
+      "ui": {
+        "background": "#F4EEE0",
+        "sidebar": "#E9E3D6",
+        "activity": "#DED9CC",
+        "border": "#DCD6CA",
+        "lineHighlight": {
+          "mode": "fill",
+          "color": "#1B2A4E1F"
+        },
+        "selection": "#1B2A4E4D",
+        "statusBar": "#1B2A4E",
+        "statusBarText": "#F4EEE0",
+        "indicator": "#1B2A4E"
+      },
+      "exceptions": [],
+      "acceptedPairs": [
+        [
+          "string",
+          "number"
+        ]
+      ]
+    },
+    {
+      "id": "L3",
+      "name": "Mood Light Dyehouse",
+      "family": "editorial",
+      "type": "light",
+      "slug": "ukon-ai",
+      "source": {
+        "title": "Turmeric & Indigo (鬱金と藍)",
+        "url": "https://colorcombinations.org/palettes/ukon-ai/"
+      },
+      "palette": [
+        [
+          "Ukon",
+          "#E0B740"
+        ],
+        [
+          "Ai",
+          "#1C3D5A"
+        ],
+        [
+          "Kinari",
+          "#F3EBDA"
+        ]
+      ],
+      "complement": [
+        "Kuri",
+        "#6B3E26",
+        "yamabuki-kuri"
+      ],
+      "tokens": {
+        "text": [
+          "#22211F",
+          "normal"
+        ],
+        "keyword": [
+          "#1C3D5A",
+          "bold"
+        ],
+        "string": [
+          "#6B3E26",
+          "normal"
+        ],
+        "function": [
+          "#1C3D5A",
+          "normal"
+        ],
+        "number": [
+          "#6B3E26",
+          "bold"
+        ],
+        "type": [
+          "#1C3D5A",
+          "italic"
+        ],
+        "comment": [
+          "#66635C",
+          "italic"
+        ]
+      },
+      "ui": {
+        "background": "#F3EBDA",
+        "sidebar": "#E8E0D0",
+        "activity": "#DDD6C6",
+        "border": "#DBD4C4",
+        "lineHighlight": {
+          "mode": "fill",
+          "color": "#E0B74040"
+        },
+        "selection": "#E0B74073",
+        "statusBar": "#1C3D5A",
+        "statusBarText": "#E0B740",
+        "indicator": "#1C3D5A"
+      },
+      "exceptions": [],
+      "acceptedPairs": []
+    },
+    {
+      "id": "L4",
+      "name": "Mood Light Harvest",
+      "family": "editorial",
+      "type": "light",
+      "slug": "yamabuki-kuri",
+      "source": {
+        "title": "Kerria Gold & Chestnut (山吹と栗)",
+        "url": "https://colorcombinations.org/palettes/yamabuki-kuri/"
+      },
+      "palette": [
+        [
+          "Yamabuki",
+          "#F5B71C"
+        ],
+        [
+          "Kuri",
+          "#6B3E26"
+        ],
+        [
+          "Kinari",
+          "#F8F4E9"
+        ]
+      ],
+      "complement": [
+        "Ruri",
+        "#1E4B8A",
+        "ruri-gofun"
+      ],
+      "tokens": {
+        "text": [
+          "#232221",
+          "normal"
+        ],
+        "keyword": [
+          "#6B3E26",
+          "bold"
+        ],
+        "string": [
+          "#6B3E26",
+          "normal"
+        ],
+        "function": [
+          "#1E4B8A",
+          "normal"
+        ],
+        "number": [
+          "#1E4B8A",
+          "bold"
+        ],
+        "type": [
+          "#1E4B8A",
+          "italic"
+        ],
+        "comment": [
+          "#6A6864",
+          "italic"
+        ]
+      },
+      "ui": {
+        "background": "#F8F4E9",
+        "sidebar": "#EDE9DF",
+        "activity": "#E2DED4",
+        "border": "#DFDCD2",
+        "lineHighlight": {
+          "mode": "fill",
+          "color": "#F5B71C40"
+        },
+        "selection": "#F5B71C73",
+        "statusBar": "#6B3E26",
+        "statusBarText": "#F5B71C",
+        "indicator": "#6B3E26"
+      },
+      "exceptions": [],
+      "acceptedPairs": []
+    },
+    {
+      "id": "L5",
+      "name": "Mood Light Wisteria",
+      "family": "editorial",
+      "type": "light",
+      "slug": "edo-murasaki-nezumi",
+      "source": {
+        "title": "Edo Purple & Mouse Grey (江戸紫と鼠)",
+        "url": "https://colorcombinations.org/palettes/edo-murasaki-nezumi/"
+      },
+      "palette": [
+        [
+          "Edo-murasaki",
+          "#5E4A8C"
+        ],
+        [
+          "Nezumi",
+          "#8A8A8A"
+        ],
+        [
+          "Sumi",
+          "#1C1C1C"
+        ],
+        [
+          "Kinari",
+          "#F8F4E9"
+        ]
+      ],
+      "tokens": {
+        "text": [
+          "#1C1C1C",
+          "normal"
+        ],
+        "keyword": [
+          "#5E4A8C",
+          "bold"
+        ],
+        "string": [
+          "#5E4A8C",
+          "normal"
+        ],
+        "function": [
+          "#1C1C1C",
+          "bold"
+        ],
+        "number": [
+          "#5E4A8C",
+          "normal"
+        ],
+        "type": [
+          "#1C1C1C",
+          "italic"
+        ],
+        "comment": [
+          "#6A6965",
+          "italic"
+        ]
+      },
+      "ui": {
+        "background": "#F8F4E9",
+        "sidebar": "#EDE9DF",
+        "activity": "#E2DED4",
+        "border": "#DFDCD2",
+        "lineHighlight": {
+          "mode": "fill",
+          "color": "#8A8A8A3A"
+        },
+        "selection": "#8A8A8A73",
+        "statusBar": "#5E4A8C",
+        "statusBarText": "#F8F4E9",
+        "indicator": "#5E4A8C"
+      },
+      "exceptions": [],
+      "acceptedPairs": [
+        [
+          "string",
+          "number"
+        ]
+      ]
+    },
+    {
+      "id": "L6",
+      "name": "Mood Light Meadow",
+      "family": "editorial",
+      "type": "light",
+      "slug": "moegi-sumi",
+      "source": {
+        "title": "Spring Green & Ink (萌黄と墨)",
+        "url": "https://colorcombinations.org/palettes/moegi-sumi/"
+      },
+      "palette": [
+        [
+          "Moegi",
+          "#A7C957"
+        ],
+        [
+          "Sumi",
+          "#1C1C1C"
+        ],
+        [
+          "Kinari",
+          "#F8F4E9"
+        ]
+      ],
+      "complement": [
+        "Enji",
+        "#9E2B3D",
+        "enji-matsuba"
+      ],
+      "tokens": {
+        "text": [
+          "#1C1C1C",
+          "normal"
+        ],
+        "keyword": [
+          "#9E2B3D",
+          "bold"
+        ],
+        "string": [
+          "#9E2B3D",
+          "normal"
+        ],
+        "function": [
+          "#1C1C1C",
+          "bold"
+        ],
+        "number": [
+          "#9E2B3D",
+          "normal"
+        ],
+        "type": [
+          "#1C1C1C",
+          "italic"
+        ],
+        "comment": [
+          "#6A6965",
+          "italic"
+        ]
+      },
+      "ui": {
+        "background": "#F8F4E9",
+        "sidebar": "#EDE9DF",
+        "activity": "#E2DED4",
+        "border": "#DFDCD2",
+        "lineHighlight": {
+          "mode": "fill",
+          "color": "#A7C95740"
+        },
+        "selection": "#A7C95773",
+        "statusBar": "#F8F4E9",
+        "statusBarText": "#9E2B3D",
+        "statusBarBorder": "#9E2B3D",
+        "chip": {
+          "background": "#9E2B3D",
+          "text": "#F8F4E9"
+        },
+        "indicator": "#9E2B3D"
+      },
+      "exceptions": [],
+      "acceptedPairs": [
+        [
+          "string",
+          "number"
+        ]
+      ]
+    }
+  ]
+}

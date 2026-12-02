@@ -1,0 +1,35 @@
+name: Theme change
+description: Add, change or remove a theme or a colour.
+labels: [theme, enhancement]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: [Add a theme, Change a theme, Remove a theme]
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Palette source URL
+      description: The colorcombinations.org palette page the hexes are copied from (verbatim, never rounded).
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: What is wrong today or what this adds.
+    validations:
+      required: true
+  - type: textarea
+    id: contrast
+    attributes:
+      label: Contrast intent
+      description: How the change meets the contrast policy in CLAUDE.md section 1, and any expected exceptions.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: Palette changes must update SOURCES.md and THIRD_PARTY_NOTICES.md.
