@@ -171,13 +171,14 @@ The server enforces only the rules about `main` (no direct push, no force-push, 
 
 Publishing is **off**. Until `PUBLISH_ENABLED` is set, merging a release PR still creates the GitHub Release with its `.vsix` and stops there. Do all of this before switching it on:
 
-1. **Re-read the licensing.** Read the colorcombinations.org Terms and Copyright pages and the mattdesl colour-names dataset licence again. The two site pages disagree about the editorial palettes' licence; the themes use only hex values and names, which both allow. The earlier review covered a `.vsix` handed out directly, and a Marketplace listing is wider distribution. Record the date in `SOURCES.md`, and update `THIRD_PARTY_NOTICES.md` if anything changed.
+1. **Re-read the licensing.** Read the colorcombinations.org FAQ, Terms and Copyright pages and the mattdesl colour-names dataset licence again. The Terms and Copyright pages disagree about the editorial palettes' licence (recorded in `SOURCES.md`); the themes use only hex values and names, which the FAQ says are free to use, also commercially. The earlier review covered a `.vsix` handed out directly, and a Marketplace listing is wider distribution. Record the date in `SOURCES.md`, and update `THIRD_PARTY_NOTICES.md` if anything changed.
 2. **Pre-publish checklist:**
    - [ ] `mood-themes/LICENSE` names the owner and the year
    - [ ] `package.json` has `"license": "MIT"` and a compliant name and description
    - [ ] `THIRD_PARTY_NOTICES.md` carries mattdesl's exact MIT text
    - [ ] both READMEs have Credits & License with the non-affiliation line
-   - [ ] editorial palettes are credited, or written permission is obtained
+   - [ ] "This work uses colour combinations from colorcombinations.org, or colours derived from them." is in both READMEs, `THIRD_PARTY_NOTICES.md` credits colorcombinations.org the same way, and every theme with an `origin` is in `SOURCES.md` (`npm run check` covers that the records agree; you cover the reading of the site pages)
+   - [ ] you accept that nothing automatic proves the colours' rights: anyone who owns a colour can open an issue and it is removed
    - [ ] no book material, telemetry or unlicensed assets
    - [ ] the `.vsix` lists `LICENSE` and the notices
    - [ ] the listing makes no claim of official status
