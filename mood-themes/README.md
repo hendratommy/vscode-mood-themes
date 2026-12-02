@@ -1,6 +1,6 @@
 # Mood Themes
 
-VS Code colour themes from traditional Japanese colour harmony. The **dark themes** are built from numbered colour-combination palettes. The **light themes** are built from editorial palettes of traditional Japanese dye colours on washi-white paper. All colours are used exactly as published on [colorcombinations.org](https://colorcombinations.org). Neutrals are added only for default text, comments and window chrome.
+Twelve colour themes for VS Code, six dark and six light, inspired by traditional Japanese colour harmony. Each is built from a small palette on [colorcombinations.org](https://colorcombinations.org), used exactly as published. The dark themes use its numbered colour combinations. The light themes use its editorial palettes of traditional dye colours, set on washi-white paper. The only additions are quiet neutrals for plain text, comments and the window around your code.
 
 ## Themes
 
@@ -23,43 +23,36 @@ Afterglow (dark) and Hearth (light) are the recommended pair.
 
 ## Install
 
-Download `mood-themes-<version>.vsix` from the [latest GitHub Release](https://github.com/hendratommy/vscode-mood-themes/releases/latest), then install it from the Extensions view (**Install from VSIX…**) or a terminal:
+After installing the extension, open the Command Palette (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>), run **Preferences: Color Theme** and pick a theme by its mood.
+
+If you have the `.vsix` file from the [latest GitHub Release](https://github.com/hendratommy/vscode-mood-themes/releases/latest), open the Extensions view, choose **⋯ → Install from VSIX…** and pick it. Or run:
 
 ```sh
 code --install-extension mood-themes-<version>.vsix
 ```
 
-Then run **Preferences: Color Theme** and pick a theme by its mood.
+## Screenshots and iTerm2
 
-## iTerm2 preset
+Screenshots of every theme, and a matching **Mood Dark Afterglow** colour preset for iTerm2, are in the [GitHub repository](https://github.com/hendratommy/vscode-mood-themes). The preset is not part of this extension.
 
-A **Mood Dark Afterglow** colour preset for iTerm2, matching the theme of the same name, is in the repository's `iterm2/` folder (see the root README). It is not part of this package.
+## Easy on the eyes
 
-## Readability
-
-- Text tokens reach WCAG 4.5:1 on the editor background, and still do on the current line, where comments keep at least 4.0:1. The light themes' code colours reach 6.2:1 or more.
-- One exception: Study's number colour (3.34:1) comes straight from the plate and is kept bold.
-- Harbour, Study and Persimmon mark the current line with a border instead of a fill, because any visible fill would lower contrast.
-- Semantic highlighting is on. TypeScript and Python colours agree with the TextMate grammar colours.
-- The terminal, diff, git and error colours are VS Code's defaults, so red still means failure.
+- Code stays readable on the line you are typing on and inside selections. Text meets the standard 4.5:1 contrast ratio on the editor background, and comments stay above 4.0:1 on the current line.
+- One exception: Study's number colour (3.34:1) comes straight from its palette, so it is always bold.
+- Harbour, Study and Persimmon mark the current line with a thin border instead of a tint, because any visible tint would make text harder to read.
+- Error, diff, git and terminal colours keep VS Code's defaults, so red still means failure.
+- TypeScript and Python are coloured consistently with other languages.
 
 ## Cautions
 
-- Each palette has only a few colours, so **bold** (keywords) and *italic* (types, comments) carry part of the distinction.
+- Each palette has only a few colours, so **bold** (keywords) and *italic* (types, comments) help tell code apart.
 - With red-green colour blindness, Ember's peach red and raw sienna, Study's cinnamon and ecru, and Hearth's crimson and pine look alike. In each, the look-alike parts of code differ in weight or shape.
 - Ember's lemon yellow is very bright on black, so it's used only for function names.
 - The hex values are digital approximations of printed plates and traditional dyes, so screens may look more vivid than paper.
 
-## Building from source
+## Contributing
 
-```sh
-npm run build     # generate themes/*.json from scripts/palettes.json
-npm run check     # contrast, distinguishability, spec, licensing and generated-docs checks
-npm run gen:docs  # regenerate CLAUDE.md section 6 and the root README colour reference
-npm run package   # build + check + produce the .vsix
-```
-
-`scripts/palettes.json` is the single source of truth. Never edit `themes/*.json` by hand.
+Want to fix a colour or add a theme? See [CONTRIBUTING.md](https://github.com/hendratommy/vscode-mood-themes/blob/main/CONTRIBUTING.md) in the repository.
 
 ## Credits & License
 
