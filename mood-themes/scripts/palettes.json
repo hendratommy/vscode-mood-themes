@@ -1,14 +1,14 @@
 {
   "themes": [
     {
-      "family": "plate",
       "id": "D1",
       "name": "Mood Dark Afterglow",
       "type": "dark",
-      "plate": 276,
-      "source": {
+      "origin": {
+        "label": "Palette 276",
         "title": "Eosine Pink & Seashell Pink +2",
-        "url": "https://colorcombinations.org/palettes/wada-276-eosine-pink-seashell-pink/"
+        "url": "https://colorcombinations.org/palettes/wada-276-eosine-pink-seashell-pink/",
+        "credit": "colorcombinations.org"
       },
       "palette": [
         [
@@ -85,12 +85,12 @@
     {
       "id": "D2",
       "name": "Mood Dark Lantern",
-      "family": "plate",
       "type": "dark",
-      "plate": 323,
-      "source": {
+      "origin": {
+        "label": "Palette 323",
         "title": "Cinnamon Buff & Citron Yellow +2",
-        "url": "https://colorcombinations.org/palettes/wada-323-cinnamon-buff-citron-yellow/"
+        "url": "https://colorcombinations.org/palettes/wada-323-cinnamon-buff-citron-yellow/",
+        "credit": "colorcombinations.org"
       },
       "palette": [
         [
@@ -163,14 +163,14 @@
       ]
     },
     {
-      "family": "plate",
       "id": "D3",
       "name": "Mood Dark Harbour",
       "type": "dark",
-      "plate": 255,
-      "source": {
+      "origin": {
+        "label": "Palette 255",
         "title": "Raw Sienna & Pyrite Yellow +2",
-        "url": "https://colorcombinations.org/palettes/wada-255-raw-sienna-pyrite-yellow/"
+        "url": "https://colorcombinations.org/palettes/wada-255-raw-sienna-pyrite-yellow/",
+        "credit": "colorcombinations.org"
       },
       "palette": [
         [
@@ -241,12 +241,12 @@
     {
       "id": "D4",
       "name": "Mood Dark Ember",
-      "family": "plate",
       "type": "dark",
-      "plate": 298,
-      "source": {
+      "origin": {
+        "label": "Palette 298",
         "title": "Raw Sienna & Lemon Yellow +2",
-        "url": "https://colorcombinations.org/palettes/wada-298-raw-sienna-lemon-yellow/"
+        "url": "https://colorcombinations.org/palettes/wada-298-raw-sienna-lemon-yellow/",
+        "credit": "colorcombinations.org"
       },
       "palette": [
         [
@@ -314,14 +314,14 @@
       "acceptedPairs": []
     },
     {
-      "family": "plate",
       "id": "D5",
       "name": "Mood Dark Study",
       "type": "dark",
-      "plate": 279,
-      "source": {
+      "origin": {
+        "label": "Palette 279",
         "title": "Raw Sienna & Vinaceous Cinnamon +2",
-        "url": "https://colorcombinations.org/palettes/wada-279-raw-sienna-vinaceous-cinnamon/"
+        "url": "https://colorcombinations.org/palettes/wada-279-raw-sienna-vinaceous-cinnamon/",
+        "credit": "colorcombinations.org"
       },
       "palette": [
         [
@@ -394,12 +394,12 @@
     {
       "id": "D6",
       "name": "Mood Dark Persimmon",
-      "family": "plate",
       "type": "dark",
-      "plate": 256,
-      "source": {
+      "origin": {
+        "label": "Palette 256",
         "title": "Vinaceous Cinnamon & Orange +2",
-        "url": "https://colorcombinations.org/palettes/wada-256-vinaceous-cinnamon-orange/"
+        "url": "https://colorcombinations.org/palettes/wada-256-vinaceous-cinnamon-orange/",
+        "credit": "colorcombinations.org"
       },
       "palette": [
         [
@@ -470,12 +470,12 @@
     {
       "id": "L1",
       "name": "Mood Light Hearth",
-      "family": "editorial",
       "type": "light",
-      "slug": "enji-matsuba",
-      "source": {
+      "origin": {
+        "label": "Editorial palette enji-matsuba",
         "title": "Crimson Lake & Pine (臙脂と松葉)",
-        "url": "https://colorcombinations.org/palettes/enji-matsuba/"
+        "url": "https://colorcombinations.org/palettes/enji-matsuba/",
+        "credit": "colorcombinations.org"
       },
       "palette": [
         [
@@ -545,12 +545,12 @@
     {
       "id": "L2",
       "name": "Mood Light Inkwell",
-      "family": "editorial",
       "type": "light",
-      "slug": "kurenai-kon",
-      "source": {
+      "origin": {
+        "label": "Editorial palette kurenai-kon",
         "title": "Crimson & Navy (紅と紺)",
-        "url": "https://colorcombinations.org/palettes/kurenai-kon/"
+        "url": "https://colorcombinations.org/palettes/kurenai-kon/",
+        "credit": "colorcombinations.org"
       },
       "palette": [
         [
@@ -621,12 +621,12 @@
     {
       "id": "L3",
       "name": "Mood Light Dyehouse",
-      "family": "editorial",
       "type": "light",
-      "slug": "ukon-ai",
-      "source": {
+      "origin": {
+        "label": "Editorial palette ukon-ai",
         "title": "Turmeric & Indigo (鬱金と藍)",
-        "url": "https://colorcombinations.org/palettes/ukon-ai/"
+        "url": "https://colorcombinations.org/palettes/ukon-ai/",
+        "credit": "colorcombinations.org"
       },
       "palette": [
         [
@@ -697,12 +697,12 @@
     {
       "id": "L4",
       "name": "Mood Light Harvest",
-      "family": "editorial",
       "type": "light",
-      "slug": "yamabuki-kuri",
-      "source": {
+      "origin": {
+        "label": "Editorial palette yamabuki-kuri",
         "title": "Kerria Gold & Chestnut (山吹と栗)",
-        "url": "https://colorcombinations.org/palettes/yamabuki-kuri/"
+        "url": "https://colorcombinations.org/palettes/yamabuki-kuri/",
+        "credit": "colorcombinations.org"
       },
       "palette": [
         [
@@ -773,12 +773,12 @@
     {
       "id": "L5",
       "name": "Mood Light Wisteria",
-      "family": "editorial",
       "type": "light",
-      "slug": "edo-murasaki-nezumi",
-      "source": {
+      "origin": {
+        "label": "Editorial palette edo-murasaki-nezumi",
         "title": "Edo Purple & Mouse Grey (江戸紫と鼠)",
-        "url": "https://colorcombinations.org/palettes/edo-murasaki-nezumi/"
+        "url": "https://colorcombinations.org/palettes/edo-murasaki-nezumi/",
+        "credit": "colorcombinations.org"
       },
       "palette": [
         [
@@ -853,12 +853,12 @@
     {
       "id": "L6",
       "name": "Mood Light Meadow",
-      "family": "editorial",
       "type": "light",
-      "slug": "moegi-sumi",
-      "source": {
+      "origin": {
+        "label": "Editorial palette moegi-sumi",
         "title": "Spring Green & Ink (萌黄と墨)",
-        "url": "https://colorcombinations.org/palettes/moegi-sumi/"
+        "url": "https://colorcombinations.org/palettes/moegi-sumi/",
+        "credit": "colorcombinations.org"
       },
       "palette": [
         [

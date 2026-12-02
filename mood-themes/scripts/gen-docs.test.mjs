@@ -26,10 +26,25 @@ test('replaceSection throws when the end heading is missing', () => {
   assert.throws(() => replaceSection('## 6. A\n### x\n', '## 6. ', '## 7. ', '### y\n'), /## 7\. /);
 });
 
-test('specSection throws for a theme without source', () => {
+test('specSection throws for an origin that is missing its label, title or url', () => {
   const t = themes();
-  delete t[2].source;
+  delete t[2].origin.url;
   assert.throws(() => specSection(t), new RegExp(t[2].id));
+});
+
+test('a theme without an origin is generated without an origin line', () => {
+  const t = themes();
+  delete t[2].origin;
+  const spec = specSection(t);
+  assert.ok(spec.includes(`### ${t[2].id} · ${t[2].name}\n`));
+  assert.ok(!spec.includes('colorcombinations.org/palettes/wada-255'));
+});
+
+test('adjustments to an origin are recorded in the spec and the README reference', () => {
+  const t = themes();
+  t[6].adjustments = [{ name: 'Kinari', from: '#F8F4E9', reason: 'warmer paper' }];
+  assert.ok(specSection(t).includes('- Adjusted from the origin: Kinari from `#F8F4E9` (warmer paper)'));
+  assert.ok(readmeReference(t).includes('Adjusted from the origin: Kinari from `#F8F4E9` (warmer paper)'));
 });
 
 test('a CRLF document is reported stale (final review, Important 2)', () => {

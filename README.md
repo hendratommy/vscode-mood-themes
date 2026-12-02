@@ -187,7 +187,7 @@ Palette 256: Vinaceous Cinnamon `#EEA78C`, Orange `#F37420`, Dull Viridian Green
 
 ![Mood Light Hearth](screenshots/light-hearth.png)
 
-Editorial palette Crimson Lake & Pine (臙脂と松葉): Enji `#9E2B3D`, Matsuba `#3B5133`, Kinari `#F8F4E9`, Kogane `#D4AF37`
+Editorial palette enji-matsuba: Enji `#9E2B3D`, Matsuba `#3B5133`, Kinari `#F8F4E9`, Kogane `#D4AF37`
 
 | Part | Colour | Hex | Style |
 |---|---|---|---|
@@ -207,7 +207,7 @@ Editorial palette Crimson Lake & Pine (臙脂と松葉): Enji `#9E2B3D`, Matsuba
 
 ![Mood Light Inkwell](screenshots/light-inkwell.png)
 
-Editorial palette Crimson & Navy (紅と紺): Kurenai `#9A2A2A`, Kon `#1B2A4E`, Gofun `#F4EEE0`
+Editorial palette kurenai-kon: Kurenai `#9A2A2A`, Kon `#1B2A4E`, Gofun `#F4EEE0`
 
 | Part | Colour | Hex | Style |
 |---|---|---|---|
@@ -227,7 +227,7 @@ Editorial palette Crimson & Navy (紅と紺): Kurenai `#9A2A2A`, Kon `#1B2A4E`, 
 
 ![Mood Light Dyehouse](screenshots/light-dyehouse.png)
 
-Editorial palette Turmeric & Indigo (鬱金と藍): Ukon `#E0B740`, Ai `#1C3D5A`, Kinari `#F3EBDA`, plus Kuri `#6B3E26` borrowed from the yamabuki-kuri palette
+Editorial palette ukon-ai: Ukon `#E0B740`, Ai `#1C3D5A`, Kinari `#F3EBDA`, plus Kuri `#6B3E26` borrowed from the yamabuki-kuri palette
 
 | Part | Colour | Hex | Style |
 |---|---|---|---|
@@ -247,7 +247,7 @@ Editorial palette Turmeric & Indigo (鬱金と藍): Ukon `#E0B740`, Ai `#1C3D5A`
 
 ![Mood Light Harvest](screenshots/light-harvest.png)
 
-Editorial palette Kerria Gold & Chestnut (山吹と栗): Yamabuki `#F5B71C`, Kuri `#6B3E26`, Kinari `#F8F4E9`, plus Ruri `#1E4B8A` borrowed from the ruri-gofun palette
+Editorial palette yamabuki-kuri: Yamabuki `#F5B71C`, Kuri `#6B3E26`, Kinari `#F8F4E9`, plus Ruri `#1E4B8A` borrowed from the ruri-gofun palette
 
 | Part | Colour | Hex | Style |
 |---|---|---|---|
@@ -267,7 +267,7 @@ Editorial palette Kerria Gold & Chestnut (山吹と栗): Yamabuki `#F5B71C`, Kur
 
 ![Mood Light Wisteria](screenshots/light-wisteria.png)
 
-Editorial palette Edo Purple & Mouse Grey (江戸紫と鼠): Edo-murasaki `#5E4A8C`, Nezumi `#8A8A8A`, Sumi `#1C1C1C`, Kinari `#F8F4E9`
+Editorial palette edo-murasaki-nezumi: Edo-murasaki `#5E4A8C`, Nezumi `#8A8A8A`, Sumi `#1C1C1C`, Kinari `#F8F4E9`
 
 | Part | Colour | Hex | Style |
 |---|---|---|---|
@@ -287,7 +287,7 @@ Editorial palette Edo Purple & Mouse Grey (江戸紫と鼠): Edo-murasaki `#5E4A
 
 ![Mood Light Meadow](screenshots/light-meadow.png)
 
-Editorial palette Spring Green & Ink (萌黄と墨): Moegi `#A7C957`, Sumi `#1C1C1C`, Kinari `#F8F4E9`, plus Enji `#9E2B3D` borrowed from the enji-matsuba palette
+Editorial palette moegi-sumi: Moegi `#A7C957`, Sumi `#1C1C1C`, Kinari `#F8F4E9`, plus Enji `#9E2B3D` borrowed from the enji-matsuba palette
 
 | Part | Colour | Hex | Style |
 |---|---|---|---|
@@ -305,9 +305,7 @@ Editorial palette Spring Green & Ink (萌黄と墨): Moegi `#A7C957`, Sumi `#1C1
 
 ## Credits & License
 
-The dark-theme palettes are numbered colour combinations from [colorcombinations.org](https://colorcombinations.org). Its colour data derives from [mattdesl/dictionary-of-colour-combinations](https://github.com/mattdesl/dictionary-of-colour-combinations) (MIT). The light themes use the site's editorial palettes of traditional Japanese colours.
-
-Thank you to [colorcombinations.org](https://colorcombinations.org/about/): this work uses their colour combinations as a reference.
+This work uses colour combinations from [colorcombinations.org](https://colorcombinations.org), or colours derived from them. Thank you to the site. The colour data behind its numbered palettes comes from [mattdesl/dictionary-of-colour-combinations](https://github.com/mattdesl/dictionary-of-colour-combinations) (MIT).
 
 This extension is an independent project and is not affiliated with or endorsed by colorcombinations.org.
 

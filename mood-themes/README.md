@@ -60,9 +60,7 @@ Want to fix a colour or add a theme? See [CONTRIBUTING.md](https://github.com/he
 
 ## Credits & License
 
-The dark-theme palettes are numbered colour combinations from [colorcombinations.org](https://colorcombinations.org). Its colour data derives from [mattdesl/dictionary-of-colour-combinations](https://github.com/mattdesl/dictionary-of-colour-combinations) (MIT). The light themes use the site's editorial palettes of traditional Japanese colours.
-
-Thank you to [colorcombinations.org](https://colorcombinations.org/about/): this work uses their colour combinations as a reference.
+This work uses colour combinations from [colorcombinations.org](https://colorcombinations.org), or colours derived from them. Thank you to the site. The colour data behind its numbered palettes comes from [mattdesl/dictionary-of-colour-combinations](https://github.com/mattdesl/dictionary-of-colour-combinations) (MIT).
 
 This extension is an independent project and is not affiliated with or endorsed by colorcombinations.org.
 

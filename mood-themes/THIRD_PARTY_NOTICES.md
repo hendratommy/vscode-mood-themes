@@ -2,8 +2,8 @@
 
 ## Color data
 
-The dark themes use numbered colour-combination palettes published by
-colorcombinations.org, which derives its colour data from
+The themes use colour combinations published by colorcombinations.org, or
+colours derived from them. The numbered palettes behind the dark themes derive their colour data from
 mattdesl/dictionary-of-colour-combinations (MIT License).
 Copyright (c) 2020 Matt DesLauriers. The license text from that repository's
 LICENSE.md follows.
@@ -34,7 +34,7 @@ OR OTHER DEALINGS IN THE SOFTWARE.
 
 ## Editorial palettes
 
-The light themes (Mood Light Hearth, Mood Light Inkwell, Mood Light Dyehouse, Mood Light Harvest, Mood Light Wisteria and Mood Light Meadow) use editorial palettes of traditional
+The light themes (Mood Light Hearth, Mood Light Inkwell, Mood Light Dyehouse, Mood Light Harvest, Mood Light Wisteria and Mood Light Meadow) use editorial palettes (or colours derived from them) of traditional
 Japanese colours published by colorcombinations.org: enji-matsuba,
 kurenai-kon, ukon-ai, yamabuki-kuri, edo-murasaki-nezumi and moegi-sumi, plus one borrowed colour from
 ruri-gofun (Mood Light Harvest) and one from enji-matsuba (Mood Light Meadow). The site's Copyright page states CC BY 4.0 for them, while its Terms of

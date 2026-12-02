@@ -47,6 +47,36 @@ export const deltaE = (a, b, mode) => {
 };
 export const CVD_MODES = Object.keys(CVD);
 
+/** OKLCH of a hex colour: lightness, chroma and hue in degrees. */
+export const oklch = (hex) => {
+  const [L, a, b] = oklab(rgb(hex).map(linS));
+  return [L, Math.hypot(a, b), ((Math.atan2(b, a) * 180) / Math.PI + 360) % 360];
+};
+
+/**
+ * Editor-background gate (CLAUDE.md section 1). The limits are the owner's call; they were set around the
+ * twelve shipped backgrounds so that a warmer or softer paper passes and pure white, a cool white or pure black do not.
+ */
+export const BACKGROUND_LIMITS = {
+  light: { maxLuminance: 0.92, hue: [60, 110], minChroma: 0.01 },
+  dark: { minLuminance: 0.002, maxLuminance: 0.04 },
+};
+
+/** Problems with a theme's editor background, as strings. */
+export function backgroundProblems(t) {
+  const bg = t.ui.background, lum = luminance(bg), out = [];
+  const lim = BACKGROUND_LIMITS[t.type];
+  if (!lim) return [`unknown theme type "${t.type}"`];
+  if (lim.maxLuminance !== undefined && lum > lim.maxLuminance) out.push(`editor background ${bg} is too bright (luminance ${lum.toFixed(3)} > ${lim.maxLuminance})`);
+  if (lim.minLuminance !== undefined && lum < lim.minLuminance) out.push(`editor background ${bg} is too close to pure black (luminance ${lum.toFixed(3)} < ${lim.minLuminance})`);
+  if (t.type === 'light') {
+    const [, c, h] = oklch(bg);
+    if (c < lim.minChroma) out.push(`editor background ${bg} is too close to white (chroma ${c.toFixed(3)} < ${lim.minChroma})`);
+    else if (h < lim.hue[0] || h > lim.hue[1]) out.push(`editor background ${bg} is not warm (hue ${h.toFixed(0)}° outside ${lim.hue[0]}–${lim.hue[1]}°)`);
+  }
+  return out;
+}
+
 export const ROLES = ['text', 'keyword', 'string', 'function', 'number', 'type', 'comment'];
 
 /** Values the build derives from palettes.json (CLAUDE.md section 4). */

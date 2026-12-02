@@ -26,10 +26,45 @@ test('fails when a palette is missing from SOURCES', () => {
   assert.ok(mentions(checkLicensing(input), '276'));
 });
 
-test('fails when an editorial slug is missing from NOTICES', () => {
+test('fails when colorcombinations.org is not credited in NOTICES', () => {
   const input = real();
-  input.notices = input.notices.replaceAll('kurenai-kon', 'removed');
-  assert.ok(mentions(checkLicensing(input), 'kurenai-kon'));
+  input.notices = input.notices.replaceAll('colorcombinations.org', 'removed');
+  assert.ok(mentions(checkLicensing(input), '"colorcombinations.org" is not credited'));
+});
+
+test('a theme without an origin needs no SOURCES or NOTICES entry', () => {
+  const input = real();
+  const own = { ...input.themes[0], id: 'X1', name: 'Mood Dark Example' };
+  delete own.origin;
+  input.themes = [...input.themes, own];
+  assert.deepEqual(checkLicensing(input), []);
+});
+
+test('fails when a theme declares an origin that SOURCES does not record', () => {
+  const input = real();
+  const own = { ...input.themes[0], id: 'X1', name: 'Mood Dark Example', origin: { label: 'Example', title: 'Example', url: 'https://example.org/palette/' } };
+  input.themes = [...input.themes, own];
+  assert.ok(mentions(checkLicensing(input), 'https://example.org/palette/ is missing from SOURCES.md'));
+});
+
+test('an origin from elsewhere must be recorded in SOURCES and credit its author in NOTICES', () => {
+  const input = real();
+  const origin = { label: 'Example palette', title: 'Example', url: 'https://example.org/palette/', credit: 'Example Author' };
+  input.themes = [...input.themes, { ...input.themes[0], id: 'X1', name: 'Mood Dark Example', origin }];
+  const failures = checkLicensing(input);
+  assert.ok(mentions(failures, 'https://example.org/palette/ is missing from SOURCES.md'));
+  assert.ok(mentions(failures, '"Example Author" is not credited in THIRD_PARTY_NOTICES.md'));
+  input.sources += '\nhttps://example.org/palette/\n';
+  input.notices += '\nExample Author\n';
+  assert.deepEqual(checkLicensing(input), []);
+});
+
+test('an origin from elsewhere without a credit is reported', () => {
+  const input = real();
+  const origin = { label: 'Example palette', title: 'Example', url: 'https://example.org/palette/' };
+  input.sources += '\nhttps://example.org/palette/\n';
+  input.themes = [...input.themes, { ...input.themes[0], id: 'X1', name: 'Mood Dark Example', origin }];
+  assert.ok(mentions(checkLicensing(input), 'needs a `credit`'));
 });
 
 test('fails when a complement source is missing', () => {
