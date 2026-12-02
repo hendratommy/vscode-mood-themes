@@ -3,9 +3,7 @@
 [![CI](https://github.com/hendratommy/vscode-mood-themes/actions/workflows/ci.yml/badge.svg)](https://github.com/hendratommy/vscode-mood-themes/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/hendratommy/vscode-mood-themes)](https://github.com/hendratommy/vscode-mood-themes/releases/latest)
 
-Colour themes for Visual Studio Code drawn from traditional Japanese colour harmony. The **dark themes** come from tested colour combinations of three or four colours each, published as numbered palettes on [colorcombinations.org](https://colorcombinations.org). The **light themes** come from its editorial palettes of traditional Japanese dye colours, set on washi-white paper.
-
-Every theme uses its palette's colours exactly as published. The only additions are the quiet neutrals an editor needs for plain text, comments and window chrome. The themes are tuned for long coding sessions: text stays crisp on the line you're typing on and inside selections, and the terminal keeps its usual red and green, so failures still look like failures.
+Twelve colour themes for VS Code, six dark and six light, inspired by traditional Japanese colour harmony. Each is built from a small palette on [colorcombinations.org](https://colorcombinations.org), used exactly as published. The only additions are quiet neutrals for plain text, comments and the window around your code.
 
 <p>
   <img src="screenshots/dark-afterglow.png" alt="Mood Dark Afterglow" width="49%">
@@ -29,68 +27,31 @@ Every theme uses its palette's colours exactly as published. The only additions 
 | **Mood Light Wisteria** | Edo Purple & Mouse Grey | Wisteria purple and ink black on natural washi, with a quiet grey line. |
 | **Mood Light Meadow** | Spring Green & Ink | Crimson and ink black on natural washi, with a spring-green line and a paper-white status bar. |
 
-## How the palettes were chosen
-
-### Why these palettes, and why washi
-Colorcombinations.org collects hundreds of colour combinations that have been used and loved for a long time, each a small palette of two, three or four colours. Building each dark theme from one of them gives it a colour harmony that has already been tested by eye.
-
-The numbered palettes, though, have no soft near-white to write on. Their pale colours are lemons, buffs and lavenders, which glare or blur on screen. So the light themes use editorial palettes from the same site, built on the colours of handmade washi paper: **Kinari** (natural, unbleached) and **Gofun** (chalk white made from oyster shell). Dark traditional dyes such as crimson, navy, indigo, pine and chestnut sit on them with plenty of contrast.
-
-### What a palette needed
-- **One colour that can be the page.** For dark themes, the plate's black or deep colour. For light themes, the washi white.
-- **At least two colours that read well as text** in a small font all day. Three of the light palettes have only one dark dye, so each borrows one complementary colour from a sister palette: chestnut for Turmeric & Indigo, lapis blue for Kerria Gold & Chestnut, and crimson for Spring Green & Ink.
-- **Variety across the set:** warm and cool, quiet and bold.
-
-### How a palette becomes a theme
-- **The page** is the palette's black or washi white.
-- **The palette's other colours** go to the parts of code you most want to spot: keywords, strings, function names, numbers and types. Bright colours that are too pale to read as text, such as gold, turmeric or kerria yellow, colour the window instead: the status bar, the current line and selections.
-- **Plain text and comments** get a soft neutral tuned to the page, so the palette colours stand out. The sidebar, tabs and borders use slightly lighter or darker shades of the page, so the window feels like one piece.
-- **Nothing else is added.** No extra blues or greens appear just because a theme "needs" one.
-
-### When a colour is hard to read
-Palette colours are never adjusted to make them easier to read. The themes respond in other ways:
-- **Bold or italic text.** Keywords are bold, and types and comments are italic, so code stays clear even where two colours are close.
-- **A border on the current line.** In three dark themes, a tinted highlight behind the current line would make text harder to read, so a thin border marks it instead.
-- **Separate styles for look-alike colours.** If two kinds of text look alike, including for people with colour blindness, they get different styles or shapes.
-
-### What stays standard
-Error underlines, the colours in the diff view and the terminal's red and green keep VS Code's usual colours. They carry meaning ("this failed", "this was removed"), and a four-colour palette can't always provide a clear red and green.
-
 ## Install
 
-The themes come as a single file, `mood-themes-<version>.vsix`, which installs all of them at once.
+The themes come as one file, `mood-themes-<version>.vsix`, that installs all twelve. They are not on the VS Code Marketplace yet.
 
-1. **Get the file.** Download the `.vsix` from the [latest GitHub Release](https://github.com/hendratommy/vscode-mood-themes/releases/latest). To build it yourself instead, you need [Node.js](https://nodejs.org):
-   ```sh
-   cd mood-themes
-   npm ci
-   npm run package
-   ```
-   This creates `mood-themes/mood-themes-<version>.vsix`.
-2. **Install it in VS Code.** Use either method:
-   - In VS Code, open the **Extensions** view, click the **⋯** menu at the top and choose **Install from VSIX…**, then pick the file.
-   - Or run this in a terminal, in the folder that holds the `.vsix` (a build from source puts it in `mood-themes/`):
-     ```sh
-     code --install-extension mood-themes-<version>.vsix
-     ```
-3. **Pick a theme.** Open the Command Palette (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>), run **Preferences: Color Theme**, and pick a theme by its mood, for example "Mood Dark Ember" or "Mood Light Hearth".
+1. Download the `.vsix` from the [latest release](https://github.com/hendratommy/vscode-mood-themes/releases/latest).
+2. In VS Code, open the **Extensions** view, choose **⋯ → Install from VSIX…** and pick the file. Or run `code --install-extension mood-themes-<version>.vsix` in a terminal.
+3. Open the Command Palette (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>), run **Preferences: Color Theme** and pick a theme, for example "Mood Dark Ember" or "Mood Light Hearth".
 
-To update, install the newer `.vsix` the same way. To remove the themes, uninstall **Mood Themes** from the Extensions view.
-
-The palettes are credited, and the licences listed, under [Credits & License](#credits--license) below. To contribute, see [CONTRIBUTING.md](CONTRIBUTING.md).
+To update, install the newer `.vsix`. To remove the themes, uninstall **Mood Themes**.
 
 ## Terminal colours for iTerm2
 
-A **Mood Dark Afterglow** colour preset for [iTerm2](https://iterm2.com), matching the editor theme of the same name, is in [`iterm2/`](iterm2/Mood%20Dark%20Afterglow.itermcolors). It uses the same palette: black background, seashell-pink text, an eosine-pink cursor, with eosine pink as red and yellow green as green. The other ANSI colours (yellow, blue, magenta and cyan) are softened standard hues, so `git diff`, test failures and `ls` colours keep their usual meaning. It isn't part of the `.vsix`.
-
-To use it: in iTerm2 open **Settings → Profiles → Colors → Color Presets… → Import…**, choose the file, then pick **Mood Dark Afterglow** from the same menu.
+A matching **Mood Dark Afterglow** preset is in [`iterm2/`](iterm2/Mood%20Dark%20Afterglow.itermcolors); it isn't part of the `.vsix`. In iTerm2 choose **Settings → Profiles → Colors → Color Presets… → Import…**, then pick it from the same menu.
 
 ## Good to know
 
-- Each palette has only a few colours, so the themes use **bold** and *italic* to tell code apart as well as colour.
-- With red-green colour blindness, Ember's red and sienna, Study's cinnamon and ecru, and Hearth's crimson and pine look alike. In each of these, the look-alike parts of code differ in weight or shape. Afterglow stays clearly distinguishable.
-- Ember's lemon yellow is very bright on black, so it's kept to function names.
-- The palettes are digital versions of printed plates and traditional dyes, so on screen they can look a little more vivid than on paper.
+- Each palette has few colours, so **bold** and *italic* help tell code apart.
+- Error, diff and terminal colours keep VS Code's defaults, so red still means failure.
+- With red-green colour blindness, Ember's red and sienna, Study's cinnamon and ecru, and Hearth's crimson and pine look alike; in each, the look-alike parts of code differ in weight or shape.
+- Ember's lemon yellow is very bright on black, so it's used only for function names.
+- Palettes come from printed plates and traditional dyes, so on screen they can look more vivid than on paper.
+
+## Contributing
+
+Found a bug or want to improve a theme? See [CONTRIBUTING.md](CONTRIBUTING.md). It also explains how to build the `.vsix` yourself.
 
 ## Colour reference
 

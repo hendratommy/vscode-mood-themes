@@ -1,14 +1,21 @@
-# Maintainer settings checklist
+# Maintainer runbook
 
-**These are owner commands.** The repository owner runs them in a terminal where `gh` is signed in as the owner. An AI agent never runs anything in this file, and nothing here is applied by CI. Agents work on branches and open PRs; the settings, rulesets, environment, secrets and variables below belong to the owner alone (see [`AGENTS.md`](../AGENTS.md)).
+**These are owner commands.** Run them in a terminal where `gh` is signed in as the owner. An AI agent never runs anything in this file, and nothing here is applied by CI. Agents work on branches and open PRs; settings, rulesets, the environment, secrets and variables belong to the owner alone (see [`AGENTS.md`](../AGENTS.md)).
 
-Every command targets `hendratommy/vscode-mood-themes`. Run the parts in order: the workflows read the secrets and settings from part 1 as soon as `main` exists, and the ruleset in part 2 is applied after a first green run.
+All commands target `hendratommy/vscode-mood-themes`. `gh secret set` without a value prompts for it, so secrets never appear in your shell history or in a file.
 
-Secrets are never typed on a command line. `gh secret set` without a value argument asks for the value, so it stays out of your shell history and out of every file.
+| Part | Use it to | State |
+|---|---|---|
+| 1. Settings and secrets | set up or audit the repository | applied 2026-12-02, before the first push to `main` |
+| 2. Security features and rulesets | protect `main` and release tags | applied 2026-12-02, after the first green CI run |
+| 3. Publishing | turn on Marketplace publishing | **off** |
+| 4. Rotating the tokens | renew `RELEASE_PLEASE_TOKEN` or `VSCE_PAT` | before each token's expiry |
 
-## 1. Before the first push
+A `v0.5.0` baseline release (with its `.vsix`) exists, and `.release-please-manifest.json` records `0.5.0`. Parts 1 and 2 are kept to audit the settings or rebuild them on a new repository, where you run them in order: the workflows read the part 1 secrets and settings as soon as `main` exists.
 
-The repository is public and empty. Do all of this before pushing anything to `main`.
+## 1. Settings and secrets
+
+Apply before the first push to `main`.
 
 ### Repository settings: squash merge only
 
@@ -26,7 +33,7 @@ gh api -X PATCH repos/hendratommy/vscode-mood-themes \
 
 ### Workflow permissions
 
-New workflows get a read-only `GITHUB_TOKEN` by default. Actions is not allowed to open or approve PRs, because the release PR is opened with `RELEASE_PLEASE_TOKEN` (a PR opened by `GITHUB_TOKEN` would not trigger CI), so `can_approve_pull_request_reviews` stays `false`.
+The `GITHUB_TOKEN` is read-only by default. Actions must not open or approve PRs: the release PR is opened with `RELEASE_PLEASE_TOKEN` (a PR opened by `GITHUB_TOKEN` would not trigger CI), so `can_approve_pull_request_reviews` stays `false`.
 
 ```sh
 gh api -X PUT repos/hendratommy/vscode-mood-themes/actions/permissions/workflow \
@@ -34,7 +41,7 @@ gh api -X PUT repos/hendratommy/vscode-mood-themes/actions/permissions/workflow 
   -F can_approve_pull_request_reviews=false
 ```
 
-Workflows from fork PRs need your approval, for every outside contributor:
+Require your approval before workflows run on PRs from any outside contributor:
 
 ```sh
 gh api -X PUT repos/hendratommy/vscode-mood-themes/actions/permissions/fork-pr-contributor-approval \
@@ -56,9 +63,9 @@ gh label create tooling --repo hendratommy/vscode-mood-themes \
 
 The publish job runs in this environment, so a publish waits for your approval, and `VSCE_PAT` lives only here.
 
-- You are the required reviewer. Your numeric id comes from `gh api user --jq .id`.
-- `prevent_self_review` is `false`. With it on, the person who triggered the deployment cannot approve it, and as the only maintainer you would never be able to approve a publish.
-- Deployments are limited to `main` through a custom branch policy. The environment must allow `main`, because the release workflow runs from `main`; with no matching policy the publish job would be blocked.
+- You are the required reviewer (your numeric id: `gh api user --jq .id`).
+- `prevent_self_review` is `false`. With it on, you could not approve a publish you triggered, and as the only maintainer you would never be able to approve one.
+- Deployments are limited to `main` by a custom branch policy. The release workflow runs from `main`; with no matching policy the publish job would be blocked.
 
 ```sh
 OWNER_ID=$(gh api user --jq .id)
@@ -81,15 +88,15 @@ gh api -X POST repos/hendratommy/vscode-mood-themes/environments/marketplace/dep
 
 - Resource owner: you. Repository access: **Only select repositories**, and choose only `hendratommy/vscode-mood-themes`.
 - Repository permissions: **Contents** read and write, **Pull requests** read and write, **Issues** read and write. **Metadata** is read-only and added automatically. Issues write is needed because release-please adds labels to the release PR.
-- An expiry date. Pick one (a year is the longest worth using) and write the date down; part 4 covers rotating it.
+- An expiry date (a year at most). Write it down; part 4 covers rotating it.
 
-Then store it. The command prompts for the value; paste the token when asked:
+Store it (the command prompts for the value):
 
 ```sh
 gh secret set RELEASE_PLEASE_TOKEN --repo hendratommy/vscode-mood-themes
 ```
 
-`VSCE_PAT` is the Marketplace token, needed only once you decide to publish (part 3). When you have it, store it in the environment, never as a repository secret:
+`VSCE_PAT` is the Marketplace token, needed only when you publish (part 3). Store it in the environment, never as a repository secret:
 
 ```sh
 gh secret set VSCE_PAT --env marketplace --repo hendratommy/vscode-mood-themes
@@ -97,13 +104,11 @@ gh secret set VSCE_PAT --env marketplace --repo hendratommy/vscode-mood-themes
 
 ### Leave this setting off
 
-Keep GitHub's **immutable releases** setting (repository Settings, General) **off**. After release-please creates a release, the `build` job uploads the `.vsix` to it. An immutable release would reject that upload.
+Keep GitHub's **immutable releases** setting (repository Settings, General) **off**. After release-please creates a release, the `build` job uploads the `.vsix` to it, and an immutable release would reject that upload.
 
-You can now push the first commit to `main`.
+## 2. Security features and rulesets
 
-## 2. After the first green run
-
-Wait until the first push has run `ci.yml` and its jobs are green. A push to `main` produces only `test`, `lint-workflows` and `secret-scan`; those three must be green. `pr-title` and `dependency-review` run only on pull requests, so they first appear on the first PR. That is fine: the ruleset accepts required checks that have not reported yet, and then you can apply the protections.
+Apply after the first push to `main` has run `ci.yml` green. A push to `main` runs only `test`, `lint-workflows` and `secret-scan`. `pr-title` and `dependency-review` run only on PRs, so they appear with the first PR; the ruleset accepts required checks that have not reported yet.
 
 ### Security features
 
@@ -126,7 +131,7 @@ Dependabot alerts (this also turns on the dependency graph that `dependency-revi
 gh api -X PUT repos/hendratommy/vscode-mood-themes/vulnerability-alerts
 ```
 
-CodeQL default setup for JavaScript. The API calls the language `javascript-typescript`. This is a setting, so there is no workflow file for it:
+CodeQL default setup for JavaScript (the API calls the language `javascript-typescript`). It is a setting, so there is no workflow file:
 
 ```sh
 gh api -X PATCH repos/hendratommy/vscode-mood-themes/code-scanning/default-setup --input - <<'EOF'
@@ -140,7 +145,7 @@ EOF
 
 ### Rulesets
 
-The JSON lives in [`.github/rulesets/`](../.github/rulesets/). Apply both, running the commands from the repository root:
+The JSON lives in [`.github/rulesets/`](../.github/rulesets/). Apply both from the repository root:
 
 ```sh
 gh api -X POST repos/hendratommy/vscode-mood-themes/rulesets --input .github/rulesets/main.json
@@ -149,31 +154,42 @@ gh api -X POST repos/hendratommy/vscode-mood-themes/rulesets --input .github/rul
 
 What they enforce:
 
-- **`main`:** changes arrive through a squash-merged PR with the five required checks green on an up-to-date branch and every conversation resolved; history stays linear; no force-push, no deletion. No approvals are required (a solo owner cannot approve their own PR; the merge click is the gate) and there is no bypass list, so this applies to you too.
-- **Tags `v*`:** no deletion and no update. Creating a tag is still allowed, which is how release-please makes releases. With no bypass list, if a bad release tag ever has to be removed, you first disable the `release tags` ruleset in the repository settings and enable it again afterwards.
+- **`main`:** changes arrive through a squash-merged PR with the five required checks (`test`, `pr-title`, `lint-workflows`, `secret-scan`, `dependency-review`) green on an up-to-date branch and every conversation resolved; linear history; no force-push, no deletion. No approvals are required (a solo owner cannot approve their own PR; the merge click is the gate) and there is no bypass list, so this applies to you too.
+- **Tags `v*`:** no deletion and no update. Creating a tag is still allowed, which is how release-please makes releases.
 
-The five required checks are pinned to the GitHub Actions app (`integration_id` 15368), so a plain commit status with the same name, posted with someone's own credentials, cannot satisfy them.
+The required checks are pinned to the GitHub Actions app (`integration_id` 15368), so a plain commit status with the same name cannot satisfy them.
 
-To check that they are active: `gh api repos/hendratommy/vscode-mood-themes/rulesets`. Both rulesets were applied on 2026-12-02, after the first green CI run on `main`.
+Verify with `gh api repos/hendratommy/vscode-mood-themes/rulesets`.
+
+**Rollback:** to remove a bad release tag, first disable the `release tags` ruleset in the repository settings, delete the tag, then enable the ruleset again. To change a ruleset, edit the JSON in `.github/rulesets/` through a PR, then re-apply it with `gh api -X PUT repos/hendratommy/vscode-mood-themes/rulesets/<id> --input .github/rulesets/<file>` (the id is in the list command's output).
 
 ### Agent credentials
 
-Only the rules about `main` (no direct push, no force-push, green pinned checks) are enforced by the server. Agents use whatever `gh` login they are given, so with your own login nothing on the server stops an agent from running `gh pr merge`, `gh variable set PUBLISH_ENABLED`, or approving the `marketplace` deployment through the API. Not merging and not publishing are conventions. Give agents a restricted fine-grained token (Contents and Pull requests read and write only; no Administration, Environments, Variables or Secrets access), and never give your own login to an unattended agent.
+The server enforces only the rules about `main` (no direct push, no force-push, green pinned checks). Not merging and not publishing are conventions: an agent running with your own `gh` login could run `gh pr merge`, `gh variable set PUBLISH_ENABLED` or approve the `marketplace` deployment. Give agents a restricted fine-grained token (Contents and Pull requests read and write only; no Administration, Environments, Variables or Secrets access), and never give your own login to an unattended agent.
 
 ## 3. Publishing to the Marketplace
 
-Nothing publishes until you do all of this. Until `PUBLISH_ENABLED` is set, merging a release PR still creates the GitHub Release with its `.vsix`, and stops there.
+Publishing is **off**. Until `PUBLISH_ENABLED` is set, merging a release PR still creates the GitHub Release with its `.vsix` and stops there. Do all of this before switching it on:
 
-1. **Re-read the licensing first.** Read the colorcombinations.org terms and the mattdesl colour-names dataset licence again. A Marketplace listing is wider distribution than the local `.vsix` the licensing posture was settled for. Record the date in `SOURCES.md`, and update `THIRD_PARTY_NOTICES.md` if anything changed.
-2. **Create the publisher.** Sign in at https://marketplace.visualstudio.com/manage with a Microsoft account and create the publisher `hendratommy`.
-3. **Create the token.** In Azure DevOps (https://dev.azure.com), create a personal access token with organization **All accessible organizations** and the scope **Marketplace > Manage**. Set an expiry and note it.
-4. **Store the token** in the environment:
+1. **Re-read the licensing.** Read the colorcombinations.org Terms and Copyright pages and the mattdesl colour-names dataset licence again. The two site pages disagree about the editorial palettes' licence; the themes use only hex values and names, which both allow. The earlier review covered a `.vsix` handed out directly, and a Marketplace listing is wider distribution. Record the date in `SOURCES.md`, and update `THIRD_PARTY_NOTICES.md` if anything changed.
+2. **Pre-publish checklist:**
+   - [ ] `mood-themes/LICENSE` names the owner and the year
+   - [ ] `package.json` has `"license": "MIT"` and a compliant name and description
+   - [ ] `THIRD_PARTY_NOTICES.md` carries mattdesl's exact MIT text
+   - [ ] both READMEs have Credits & License with the non-affiliation line
+   - [ ] editorial palettes are credited, or written permission is obtained
+   - [ ] no book material, telemetry or unlicensed assets
+   - [ ] the `.vsix` lists `LICENSE` and the notices
+   - [ ] the listing makes no claim of official status
+3. **Create the publisher.** Sign in at https://marketplace.visualstudio.com/manage with a Microsoft account and create the publisher `hendratommy`.
+4. **Create the token.** In Azure DevOps (https://dev.azure.com), create a personal access token with organization **All accessible organizations** and scope **Marketplace > Manage**. Set an expiry and note it.
+5. **Store it** in the environment:
 
    ```sh
    gh secret set VSCE_PAT --env marketplace --repo hendratommy/vscode-mood-themes
    ```
 
-5. **Switch publishing on**, only when you are ready:
+6. **Switch publishing on**, only when you are ready:
 
    ```sh
    gh variable set PUBLISH_ENABLED --body true --repo hendratommy/vscode-mood-themes
@@ -181,20 +197,24 @@ Nothing publishes until you do all of this. Until `PUBLISH_ENABLED` is set, merg
 
    To switch it off again: `gh variable delete PUBLISH_ENABLED --repo hendratommy/vscode-mood-themes`.
 
-How a release then goes:
+### Making a release
 
-- Releasing is merging the release PR that release-please keeps open. Its title (like `chore(main): release 0.5.1`) names the version you are choosing.
-- To cut `1.0.0` (the baseline is `0.5.0`), put a `Release-As: 1.0.0` footer in the body of a commit that reaches `main`, for example in the description of a PR. The squash commit body is the whole PR description, which also carries the template's checklist, so the footer must be the last paragraph of the PR body.
-- The first (dogfood) PR should also confirm that `Co-authored-by` trailers survive the squash.
-- The first release PR draws only on commits after the initial commit, which is a single `chore:` commit, so no `bootstrap-sha` is needed.
-- After the merge, the `publish` job waits for your approval in the `marketplace` environment. Approving it sends the same `.vsix` that the `build` job attached to the GitHub Release.
-- A publish that is waiting for approval does not block the release PR from updating: the concurrency group is on the `release-please` job only.
+1. Release-please keeps one release PR open once releasing commits (`feat`, `fix`, or breaking) that touch `mood-themes/` reach `main`. Its title (for example `chore(main): release 0.5.1`) names the version. Merging it is the release decision.
+2. The `Release` workflow then tags `v<x.y.z>`, creates the GitHub Release and attaches the `.vsix` built by the `build` job.
+3. If `PUBLISH_ENABLED` is `true`, the `publish` job waits for your approval in the `marketplace` environment. Approving it uploads the same `.vsix` that is attached to the Release. A publish waiting for approval does not block the release PR from updating.
 
-## 4. Rotating the PAT
+To choose a version (for example `1.0.0`; the baseline is `0.5.0`), end the body of a PR that reaches `main` with a `Release-As: 1.0.0` footer. The squash commit body is the whole PR description, including the template's checklist, so the footer must be the last paragraph.
 
-Rotate `RELEASE_PLEASE_TOKEN` before it expires. When it lapses, release-please stops opening release PRs, and the failure shows up only in the `Release` workflow run.
+**If it fails:**
+- No release PR appears, or the `Release` run fails at `release-please`: the token has probably expired. Rotate it (part 4).
+- The `build` job fails: the GitHub Release exists without a `.vsix`. Fix the cause, then re-run the failed job from the Actions tab. It uploads with `--clobber`.
+- The `publish` job fails: the Release and `.vsix` are unaffected. Fix the cause (usually `VSCE_PAT`) and re-run the job. Switch publishing off with the `gh variable delete` command above if you need to pause it.
 
-1. Create a new fine-grained token exactly as in part 1, with a new expiry date.
+## 4. Rotating the tokens
+
+Rotate `RELEASE_PLEASE_TOKEN` before it expires. When it lapses, release-please stops opening release PRs, and the failure shows only in the `Release` workflow run.
+
+1. Create a new fine-grained token as in part 1, with a new expiry date.
 2. Replace the secret (the command prompts for the value):
 
    ```sh
@@ -202,9 +222,9 @@ Rotate `RELEASE_PLEASE_TOKEN` before it expires. When it lapses, release-please 
    ```
 
 3. Revoke the old token at https://github.com/settings/personal-access-tokens.
-4. Check the next `Release` run on `main` is green.
+4. Check that the next `Release` run on `main` is green.
 
-`VSCE_PAT` rotates the same way, with the Azure DevOps token and `--env marketplace`:
+Rotate `VSCE_PAT` the same way, with the new Azure DevOps token:
 
 ```sh
 gh secret set VSCE_PAT --env marketplace --repo hendratommy/vscode-mood-themes
