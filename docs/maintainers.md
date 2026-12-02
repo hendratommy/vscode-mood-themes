@@ -154,7 +154,7 @@ What they enforce:
 
 The five required checks are pinned to the GitHub Actions app (`integration_id` 15368), so a plain commit status with the same name, posted with someone's own credentials, cannot satisfy them.
 
-To check that they are active: `gh api repos/hendratommy/vscode-mood-themes/rulesets`.
+To check that they are active: `gh api repos/hendratommy/vscode-mood-themes/rulesets`. Both rulesets were applied on 2026-12-02, after the first green CI run on `main`.
 
 ### Agent credentials
 
