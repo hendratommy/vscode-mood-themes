@@ -31,9 +31,13 @@ If you have the `.vsix` file from the [latest GitHub Release](https://github.com
 code --install-extension mood-themes-<version>.vsix
 ```
 
-## Screenshots and iTerm2
+## Screenshots
 
-Screenshots of every theme, and a matching **Mood Dark Afterglow** colour preset for iTerm2, are in the [GitHub repository](https://github.com/hendratommy/vscode-mood-themes). The preset is not part of this extension.
+Screenshots of every theme are in the [GitHub repository](https://github.com/hendratommy/vscode-mood-themes#readme).
+
+## Also for your terminal: iTerm2 colours
+
+Using iTerm2 on a Mac? There is a free matching colour preset, **Mood Dark Afterglow**, so your terminal can share the editor's look. Git diffs, test failures and `ls` colours keep their usual meaning. It is not part of this extension: [download it from the repository](https://github.com/hendratommy/vscode-mood-themes/blob/main/iterm2/Mood%20Dark%20Afterglow.itermcolors) and import it in iTerm2 under **Settings → Profiles → Colors → Color Presets… → Import…**.
 
 ## Easy on the eyes
 
