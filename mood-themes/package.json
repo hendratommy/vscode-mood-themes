@@ -10,6 +10,10 @@
     "type": "git",
     "url": "https://github.com/hendratommy/vscode-mood-themes.git"
   },
+  "homepage": "https://github.com/hendratommy/vscode-mood-themes#readme",
+  "bugs": {
+    "url": "https://github.com/hendratommy/vscode-mood-themes/issues"
+  },
   "engines": {
     "vscode": "^1.80.0"
   },
