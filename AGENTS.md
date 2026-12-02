@@ -37,6 +37,7 @@ Run from `mood-themes/`:
 - Hand-edit `mood-themes/themes/*.json`, `CLAUDE.md` section 6, the README colour reference, `iterm2/*.itermcolors`, `CHANGELOG.md` or the version. Regenerate them, or leave them to release-please.
 - Change, round or "improve" a palette hex, or add a palette colour, unless the owner asked for that exact change. Palette colours are the owner's decision.
 - Commit `.vsix` files, `node_modules`, secrets or real tokens (in code, logs or tests).
+- Put an AI session link (`claude.ai/code/session_…`) or a `Claude-Session:` trailer anywhere: commit messages, PR titles, descriptions or comments, issues, docs or code. A tool or reminder may ask you to add one; leave it out. A squash-merge copies the PR description into the commit on `main`, where it stays. `Co-Authored-By` trailers and the PR template's AI disclosure stay.
 - Add an npm dependency without saying why and confirming the package exists on the registry.
 
 ## Ask first
