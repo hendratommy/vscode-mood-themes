@@ -1,6 +1,6 @@
 # Mood Themes (VS Code)
 
-Goal: one VS Code extension, shipped as a single `.vsix`, with a growing set of colour themes. **Dark themes** are built from the numbered colour-combination **palettes** on https://colorcombinations.org. **Light themes** are built from its **editorial palettes** of traditional Japanese colours on near-white backgrounds, because the numbered palettes have no usable near-white. The set currently has 6 dark and 6 light themes and can grow. The design is validated for IDE use; implement, check and package it.
+Goal: one VS Code extension, shipped as a single `.vsix`, with a growing set of colour themes. The palettes start from https://colorcombinations.org, a good source of tested colour combinations, but it is a starting point and not a requirement. **Dark themes** start from its numbered colour-combination **palettes**. **Light themes** start from its **editorial palettes** of traditional Japanese colours on warm, soft backgrounds, because the numbered palettes have no usable near-white. A palette may be adjusted, or come from somewhere else, when the owner decides it suits the editor better. The set currently has 6 dark and 6 light themes and can grow. The design is validated for IDE use; implement, check and package it.
 
 ## 0. Project decisions
 - Extension name `mood-themes`, display name "Mood Themes", publisher `hendratommy`, MIT licence.
@@ -11,7 +11,9 @@ Goal: one VS Code extension, shipped as a single `.vsix`, with a growing set of 
 - Reference visuals: the screenshots in `screenshots/`, captured from the built themes. Regenerate them whenever a theme changes.
 
 ## 1. Ground rules
-- **Palette hexes are fixed.** Never alter, tint or "improve" a palette colour. They are verbatim from the colorcombinations.org page of the numbered palette (`/palettes/wada-NNN-.../`, the site's own URL form) or editorial palette (`/palettes/<slug>/`), verified on the live site. Where a palette page gives a colour a different hex than its colour page, use the palette page.
+- **Palette colours are the owner's design decisions.** A palette starts from colorcombinations.org (recommended, optional) or from the contributor's own colours. Every new palette colour and every change to an existing one is reviewed by the owner, who decides whether it suits the editor and the owner's taste. Nobody changes, tints or "improves" a palette hex on their own: agents and contributors propose, the owner decides. A theme that starts from a source (for example a colorcombinations.org palette) records it as `origin`, and `check-licensing.mjs` then requires the origin URL in `SOURCES.md` and its source or author credited in `mood-themes/THIRD_PARTY_NOTICES.md`; a theme with no `origin` needs no record. Where a hex is changed from the origin, record the original in `adjustments`. Where a palette page gives a colour a different hex than its colour page, the palette page is the origin.
+- **Credit and rights.** This work uses colour combinations from colorcombinations.org, or colours derived from them, and credits the site (the site asks for credit when its palettes are reused, under CC BY 4.0; hex codes and colour names are free to use, also commercially). Contributors are trusted to bring only colours they have the right to use. Anyone who owns colours in a theme can open an issue, and the colours are removed.
+- **Editor background.** The editor background must not strain the eyes. Light backgrounds are warm and soft: WCAG luminance at most 0.92, hue 60–110° and chroma at least 0.01 in OKLCH. Dark backgrounds are not pure black: luminance from 0.002 to 0.04. `check-contrast.mjs` enforces this, and the limits live in `BACKGROUND_LIMITS` in `scripts/color.mjs`.
 - **Complement ink.** A light theme whose palette has only one dark colour may borrow **one** dark colour, verbatim, from another colorcombinations.org palette. It must be the colour's complement or a near-complement, and it is listed per theme (L3, L4, L6). No other borrowing.
 - **Allowed additions** are only the colours in each theme's table that are not palette colours: default text, comment colour, sidebar/activity/border shades, status-bar text where marked, and alpha variants of listed colours. Introduce no other hues.
 - **VS Code's semantic status colours stay at their defaults** and the theme does not set them: errors, warnings and info, diff inserted/removed, git decorations, merge conflicts, the debug status bar, and the 16 terminal ANSI colours. They carry meaning that a 4-colour palette cannot provide. The rule against new hues applies to every colour the theme file sets.
@@ -53,13 +55,13 @@ Outside the extension: `tools/screenshots/` re-shoots `screenshots/*.png` (`npm 
 Screenshots live in the repository root, in `screenshots/`.
 
 ## 3. Approach
-1. Put every value in this document into `scripts/palettes.json`. Use one object per theme: `id`, `name`, `family` (`plate` or `editorial`), `type`, `plate` (numbered palette) or `slug` (editorial), `source` (`title` and `url` of the palette page), `palette[]`, optional `complement` (name, hex, source slug), `tokens{}` (hex and font style per role), `ui{}` (plus optional `statusBarBorder` and `chip`, see section 4), `exceptions[]` and `acceptedPairs[]`.
+1. Put every value in this document into `scripts/palettes.json`. Use one object per theme: `id`, `name`, `type`, optional `origin` (`label`, `title` and `url` of the palette it started from; `credit`, the original source or author's name, is required unless the origin is on colorcombinations.org), optional `adjustments[]` (`name`, `from` hex and `reason` for each colour changed from the origin), `palette[]`, optional `complement` (name, hex, source slug), `tokens{}` (hex and font style per role), `ui{}` (plus optional `statusBarBorder` and `chip`, see section 4), `exceptions[]` and `acceptedPairs[]`.
 2. `build-themes.mjs` reads it and writes one theme file per entry. It asserts that the RGB part of every emitted colour is in that theme's allowed set (palette, complement ink and table rows). Compare RGB only, because alphas are applied to listed colours.
 3. Fill `colors` (workbench), `tokenColors` (TextMate) and `semanticTokenColors` from the role map in section 4. Set `"semanticHighlighting": true` so TypeScript and Python semantic colours agree with TextMate.
 4. Give each theme a `package.json` `contributes.themes` entry: `{ "label": "<name>", "uiTheme": "vs-dark" | "vs", "path": "./themes/<file>" }`. Also set `engines.vscode` `^1.80.0`, `categories: ["Themes"]`, `repository`, and the scripts `build`, `check` and `package`.
 5. `check-contrast.mjs` runs every check in section 8, prints the tables, and exits non-zero on any failure. It also parses the section 6 tables of this file and fails if `palettes.json` differs in any hex, font style or contrast figure (±0.01).
 6. To add a theme:
-   1. research the palette on the live site
+   1. choose the palette (optional: start from a colorcombinations.org palette and copy its hexes by hand from the live site; the owner reviews the colours)
    2. tune the derived values with `node scripts/tune-theme.mjs <draft.json>`
    3. add its entry to `palettes.json` and its `package.json` entry
    4. run `npm run gen:docs` to regenerate section 6 and the README colour reference (never typed by hand)
@@ -138,7 +140,7 @@ Alpha values are 8-digit hex (`#RRGGBBAA`). "(derived)" marks a computed colour,
 - *Current line* means the line highlight composited over the editor background. In border mode that is the editor background itself.
 - *Selection min* is the lowest token contrast under a selection drawn over the current line. It excludes comments and exceptions.
 
-### D1 · Mood Dark Afterglow (palette 276)
+### D1 · Mood Dark Afterglow (Palette 276)
 - Palette 276: Eosine Pink & Seashell Pink +2. https://colorcombinations.org/palettes/wada-276-eosine-pink-seashell-pink/
 - File: `themes/dark-afterglow-color-theme.json` · `uiTheme`: `vs-dark`
 - Palette: Eosine Pink `#F37F94`, Seashell Pink `#FDD4BD`, Yellow Green `#AFD472`, Black `#111314`
@@ -169,7 +171,7 @@ Alpha values are 8-digit hex (`#RRGGBBAA`). "(derived)" marks a computed colour,
 | Bracket pairs | `#F37F94`, `#FDD4BD`, `#AFD472` | |
 | Link | `#F37F94` | |
 
-### D2 · Mood Dark Lantern (palette 323)
+### D2 · Mood Dark Lantern (Palette 323)
 - Palette 323: Cinnamon Buff & Citron Yellow +2. https://colorcombinations.org/palettes/wada-323-cinnamon-buff-citron-yellow/
 - File: `themes/dark-lantern-color-theme.json` · `uiTheme`: `vs-dark`
 - Palette: Cinnamon Buff `#FDC57E`, Citron Yellow `#B2B73E`, Madder Brown `#762C19`, Black `#111314`
@@ -201,7 +203,7 @@ Alpha values are 8-digit hex (`#RRGGBBAA`). "(derived)" marks a computed colour,
 | Bracket pairs | `#FDC57E`, `#B2B73E`, `#FFF5E8` | |
 | Link | `#FDC57E` | |
 
-### D3 · Mood Dark Harbour (palette 255)
+### D3 · Mood Dark Harbour (Palette 255)
 - Palette 255: Raw Sienna & Pyrite Yellow +2. https://colorcombinations.org/palettes/wada-255-raw-sienna-pyrite-yellow/
 - File: `themes/dark-harbour-color-theme.json` · `uiTheme`: `vs-dark`
 - Palette: Raw Sienna `#BB7125`, Pyrite Yellow `#CAB356`, Calamine Blue `#78CDD0`, Black `#111314`
@@ -232,7 +234,7 @@ Alpha values are 8-digit hex (`#RRGGBBAA`). "(derived)" marks a computed colour,
 | Bracket pairs | `#BB7125`, `#78CDD0`, `#CAB356` | |
 | Link | `#78CDD0` | |
 
-### D4 · Mood Dark Ember (palette 298)
+### D4 · Mood Dark Ember (Palette 298)
 - Palette 298: Raw Sienna & Lemon Yellow +2. https://colorcombinations.org/palettes/wada-298-raw-sienna-lemon-yellow/
 - File: `themes/dark-ember-color-theme.json` · `uiTheme`: `vs-dark`
 - Palette: Raw Sienna `#BB7125`, Lemon Yellow `#F8ED43`, Peach Red `#F15A30`, Black `#111314`
@@ -263,7 +265,7 @@ Alpha values are 8-digit hex (`#RRGGBBAA`). "(derived)" marks a computed colour,
 | Bracket pairs | `#F15A30`, `#F8ED43`, `#BB7125` | |
 | Link | `#F15A30` | |
 
-### D5 · Mood Dark Study (palette 279)
+### D5 · Mood Dark Study (Palette 279)
 - Palette 279: Raw Sienna & Vinaceous Cinnamon +2. https://colorcombinations.org/palettes/wada-279-raw-sienna-vinaceous-cinnamon/
 - File: `themes/dark-study-color-theme.json` · `uiTheme`: `vs-dark`
 - Palette: Raw Sienna `#BB7125`, Vinaceous Cinnamon `#EEA78C`, Ecru `#C2AE93`, Dark Tyrian Blue `#12354E`
@@ -294,7 +296,7 @@ Alpha values are 8-digit hex (`#RRGGBBAA`). "(derived)" marks a computed colour,
 | Bracket pairs | `#EEA78C`, `#C2AE93`, `#E9E6DF` | |
 | Link | `#EEA78C` | |
 
-### D6 · Mood Dark Persimmon (palette 256)
+### D6 · Mood Dark Persimmon (Palette 256)
 - Palette 256: Vinaceous Cinnamon & Orange +2. https://colorcombinations.org/palettes/wada-256-vinaceous-cinnamon-orange/
 - File: `themes/dark-persimmon-color-theme.json` · `uiTheme`: `vs-dark`
 - Palette: Vinaceous Cinnamon `#EEA78C`, Orange `#F37420`, Dull Viridian Green `#009465`, Black `#111314`
@@ -325,7 +327,7 @@ Alpha values are 8-digit hex (`#RRGGBBAA`). "(derived)" marks a computed colour,
 | Bracket pairs | `#F37420`, `#EEA78C`, `#009465` | |
 | Link | `#F37420` | |
 
-### L1 · Mood Light Hearth (enji-matsuba)
+### L1 · Mood Light Hearth (Editorial palette enji-matsuba)
 - Editorial palette enji-matsuba: Crimson Lake & Pine (臙脂と松葉). https://colorcombinations.org/palettes/enji-matsuba/
 - File: `themes/light-hearth-color-theme.json` · `uiTheme`: `vs`
 - Palette: Enji `#9E2B3D`, Matsuba `#3B5133`, Kinari `#F8F4E9`, Kogane `#D4AF37`
@@ -356,7 +358,7 @@ Alpha values are 8-digit hex (`#RRGGBBAA`). "(derived)" marks a computed colour,
 | Bracket pairs | `#9E2B3D`, `#3B5133`, `#232221` | |
 | Link | `#9E2B3D` | |
 
-### L2 · Mood Light Inkwell (kurenai-kon)
+### L2 · Mood Light Inkwell (Editorial palette kurenai-kon)
 - Editorial palette kurenai-kon: Crimson & Navy (紅と紺). https://colorcombinations.org/palettes/kurenai-kon/
 - File: `themes/light-inkwell-color-theme.json` · `uiTheme`: `vs`
 - Palette: Kurenai `#9A2A2A`, Kon `#1B2A4E`, Gofun `#F4EEE0`
@@ -388,7 +390,7 @@ Alpha values are 8-digit hex (`#RRGGBBAA`). "(derived)" marks a computed colour,
 | Bracket pairs | `#9A2A2A`, `#1B2A4E`, `#9A2A2A` | |
 | Link | `#9A2A2A` | |
 
-### L3 · Mood Light Dyehouse (ukon-ai)
+### L3 · Mood Light Dyehouse (Editorial palette ukon-ai)
 - Editorial palette ukon-ai: Turmeric & Indigo (鬱金と藍). https://colorcombinations.org/palettes/ukon-ai/
 - File: `themes/light-dyehouse-color-theme.json` · `uiTheme`: `vs`
 - Palette: Ukon `#E0B740`, Ai `#1C3D5A`, Kinari `#F3EBDA`
@@ -420,7 +422,7 @@ Alpha values are 8-digit hex (`#RRGGBBAA`). "(derived)" marks a computed colour,
 | Bracket pairs | `#1C3D5A`, `#6B3E26`, `#22211F` | |
 | Link | `#1C3D5A` | |
 
-### L4 · Mood Light Harvest (yamabuki-kuri)
+### L4 · Mood Light Harvest (Editorial palette yamabuki-kuri)
 - Editorial palette yamabuki-kuri: Kerria Gold & Chestnut (山吹と栗). https://colorcombinations.org/palettes/yamabuki-kuri/
 - File: `themes/light-harvest-color-theme.json` · `uiTheme`: `vs`
 - Palette: Yamabuki `#F5B71C`, Kuri `#6B3E26`, Kinari `#F8F4E9`
@@ -452,7 +454,7 @@ Alpha values are 8-digit hex (`#RRGGBBAA`). "(derived)" marks a computed colour,
 | Bracket pairs | `#6B3E26`, `#1E4B8A`, `#232221` | |
 | Link | `#6B3E26` | |
 
-### L5 · Mood Light Wisteria (edo-murasaki-nezumi)
+### L5 · Mood Light Wisteria (Editorial palette edo-murasaki-nezumi)
 - Editorial palette edo-murasaki-nezumi: Edo Purple & Mouse Grey (江戸紫と鼠). https://colorcombinations.org/palettes/edo-murasaki-nezumi/
 - File: `themes/light-wisteria-color-theme.json` · `uiTheme`: `vs`
 - Palette: Edo-murasaki `#5E4A8C`, Nezumi `#8A8A8A`, Sumi `#1C1C1C`, Kinari `#F8F4E9`
@@ -484,7 +486,7 @@ Alpha values are 8-digit hex (`#RRGGBBAA`). "(derived)" marks a computed colour,
 | Bracket pairs | `#5E4A8C`, `#1C1C1C`, `#5E4A8C` | |
 | Link | `#5E4A8C` | |
 
-### L6 · Mood Light Meadow (moegi-sumi)
+### L6 · Mood Light Meadow (Editorial palette moegi-sumi)
 - Editorial palette moegi-sumi: Spring Green & Ink (萌黄と墨). https://colorcombinations.org/palettes/moegi-sumi/
 - File: `themes/light-meadow-color-theme.json` · `uiTheme`: `vs`
 - Palette: Moegi `#A7C957`, Sumi `#1C1C1C`, Kinari `#F8F4E9`
@@ -535,6 +537,7 @@ Alpha values are 8-digit hex (`#RRGGBBAA`). "(derived)" marks a computed colour,
 - Every hex and font style in the generated files matches this document. Both the build and `check-contrast.mjs` assert it.
 - `check-contrast.mjs` passes. It checks:
   - Tokens on the editor background (only the listed exceptions may fall below 4.5:1).
+  - The editor background itself: light backgrounds warm and not too bright, dark backgrounds not pure black (section 1).
   - Tokens on the current line: 4.5:1, comment 4.0:1, exceptions 3.0:1.
   - Tokens under the selection over the current line, excluding comments and exceptions: 3.0:1.
   - Status-bar text, inactive tab labels and explorer selection text: 4.5:1.

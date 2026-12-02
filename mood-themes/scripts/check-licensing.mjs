@@ -1,5 +1,5 @@
 // Licensing and compliance checks (CONTRIBUTING.md, "Licensing and compliance").
-// Every palette must be recorded in SOURCES.md, editorial palettes credited in
+// A palette that declares an origin must be recorded in SOURCES.md and its source or author credited in
 // THIRD_PARTY_NOTICES.md, and the licence files must ship in the .vsix.
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -11,12 +11,15 @@ const FORBIDDEN_WORDS = ['a dictionary of color combinations', 'seigensha', 'off
 export function checkLicensing({ themes, sources, notices, vscodeignore, pkg, files }) {
   const failures = [];
   for (const t of themes) {
-    if (t.family === 'plate') {
-      // The site's palette URLs for these start with the plate number, as in "/palettes/wada-276-…/".
-      if (!sources.includes(`wada-${t.plate}-`)) failures.push(`${t.id}: palette ${t.plate} is missing from SOURCES.md`);
-    } else {
-      if (!sources.includes(t.slug)) failures.push(`${t.id}: palette ${t.slug} is missing from SOURCES.md`);
-      if (!notices.includes(t.slug)) failures.push(`${t.id}: palette ${t.slug} is missing from THIRD_PARTY_NOTICES.md`);
+    // A palette's origin is optional and cannot be verified here. A theme that declares one must be recorded in
+    // SOURCES.md and credit its original source or author in THIRD_PARTY_NOTICES.md, so the declaration and the
+    // records agree. colorcombinations.org origins are credited as "colorcombinations.org"; any other origin names
+    // its source or author in `origin.credit`.
+    if (t.origin) {
+      if (!sources.includes(t.origin.url)) failures.push(`${t.id}: origin ${t.origin.url} is missing from SOURCES.md`);
+      const credit = t.origin.credit ?? (/(^|\.)colorcombinations\.org\//.test(new URL(t.origin.url).host + '/') ? 'colorcombinations.org' : '');
+      if (!credit) failures.push(`${t.id}: origin ${t.origin.url} needs a \`credit\` (its source or author) in palettes.json`);
+      else if (!notices.includes(credit)) failures.push(`${t.id}: "${credit}" is not credited in THIRD_PARTY_NOTICES.md`);
     }
     if (t.complement) {
       const src = t.complement[2];

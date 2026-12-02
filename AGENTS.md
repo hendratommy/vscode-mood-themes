@@ -35,7 +35,7 @@ Run from `mood-themes/`:
 - Publish, or touch the `PUBLISH_ENABLED` variable, secrets, environments or rulesets.
 - Skip or weaken a check to get green: lowering a contrast threshold, skipping or deleting a test, loosening a workflow permission.
 - Hand-edit `mood-themes/themes/*.json`, `CLAUDE.md` section 6, the README colour reference, `iterm2/*.itermcolors`, `CHANGELOG.md` or the version. Regenerate them, or leave them to release-please.
-- Invent, round or "improve" a palette hex.
+- Change, round or "improve" a palette hex, or add a palette colour, unless the owner asked for that exact change. Palette colours are the owner's decision.
 - Commit `.vsix` files, `node_modules`, secrets or real tokens (in code, logs or tests).
 - Add an npm dependency without saying why and confirming the package exists on the registry.
 
@@ -44,8 +44,8 @@ Run from `mood-themes/`:
 - Anything that widens distribution.
 
 ## Licensing
-- Every palette change updates `SOURCES.md` (page URL and date read) and, for editorial palettes or borrowed colours, `mood-themes/THIRD_PARTY_NOTICES.md`.
-- Copy hex values and names by hand from each palette page. Never scrape colorcombinations.org in bulk or copy its text. Never use text, layouts or colour data from any printed colour book.
+- A theme whose colours start from a source declares it as `origin` in `palettes.json`. The check then requires the origin URL in `SOURCES.md` (with the date read) and the original source or author credited in `mood-themes/THIRD_PARTY_NOTICES.md`: `origin.credit` is required for any origin other than colorcombinations.org, which is already credited. A theme with no `origin` needs no record. Nothing verifies honesty; if someone owns colours in a theme, they open an issue and the colours are removed.
+- When starting from a colorcombinations.org palette, copy its hex values and names by hand from the palette page. Never scrape the site in bulk or copy its text. Never use text, layouts or colour data from any printed colour book.
 - The name, extension id and description must not use "Wada", a book title or a claim to be official.
 
 The human-facing version of these rules, and the release flow, is in `CONTRIBUTING.md`; the theme specification is in `CLAUDE.md`.

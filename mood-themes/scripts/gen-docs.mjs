@@ -14,10 +14,14 @@ const README_LABEL = { text: 'Plain text', keyword: 'Keywords', string: 'Strings
 const README_STYLE = { bold: 'bold', italic: 'italic', normal: '' };
 const f2 = (n) => n.toFixed(2);
 
-const sourceOf = (t) => {
-  if (!t.source?.title || !t.source?.url) throw new Error(`Theme ${t.id} has no source { title, url } in palettes.json`);
-  return t.source;
+/** A theme's optional origin: where its colours started, { label, title, url }. Themes with their own colours have none. */
+const originOf = (t) => {
+  if (!t.origin) return null;
+  if (!t.origin.label || !t.origin.title || !t.origin.url) throw new Error(`Theme ${t.id} has an origin without label, title and url in palettes.json`);
+  return t.origin;
 };
+/** Optional adjustments to the origin's colours: [{ name, from, reason }]. */
+const adjustmentsText = (t) => (t.adjustments ?? []).map((a) => `${a.name} from \`${a.from}\` (${a.reason})`).join('; ');
 const paletteWithComplement = (t) => [...t.palette, ...(t.complement ? [[t.complement[0], t.complement[1]]] : [])];
 export const screenshotFile = (t) => `screenshots/${slug(t.name)}.png`;
 
@@ -25,15 +29,16 @@ export const screenshotFile = (t) => `screenshots/${slug(t.name)}.png`;
 export function specSection(themes) {
   const out = [];
   for (const t of themes) {
-    const src = sourceOf(t);
+    const origin = originOf(t);
     const d = derive(t), ui = t.ui;
     const pal = new Set(paletteWithComplement(t).map(([, h]) => h));
     const tag = (h) => (pal.has(base(h)) ? '' : ' (derived)');
     const exc = new Set(t.exceptions);
     const selMin = Math.min(...ROLES.filter((r) => r !== 'comment' && !exc.has(r)).map((r) => contrast(t.tokens[r][0], d.selectionOnLine)));
     const lineContrasts = (bg) => ROLES.map((r) => `${LABEL[r]} ${f2(contrast(t.tokens[r][0], bg))}`).join(', ');
-    out.push(`### ${t.id} · ${t.name} (${t.family === 'editorial' ? t.slug : `palette ${t.plate}`})`);
-    out.push(t.family === 'editorial' ? `- Editorial palette ${t.slug}: ${src.title}. ${src.url}` : `- Palette ${t.plate}: ${src.title}. ${src.url}`);
+    out.push(`### ${t.id} · ${t.name}${origin ? ` (${origin.label})` : ''}`);
+    if (origin) out.push(`- ${origin.label}: ${origin.title}. ${origin.url}`);
+    if (t.adjustments?.length) out.push(`- Adjusted from the origin: ${adjustmentsText(t)}`);
     out.push(`- File: \`themes/${themeFile(t)}\` · \`uiTheme\`: \`${t.type === 'dark' ? 'vs-dark' : 'vs'}\``);
     out.push(`- Palette: ${t.palette.map(([n, h]) => `${n} \`${h}\``).join(', ')}`);
     if (t.complement) out.push(`- Complement ink: ${t.complement[0]} \`${t.complement[1]}\`, borrowed verbatim from the ${t.complement[2]} palette`);
@@ -65,11 +70,11 @@ export function specSection(themes) {
 export function readmeReference(themes) {
   let out = '';
   for (const t of themes) {
-    const src = sourceOf(t);
+    const origin = originOf(t);
     const pal = paletteWithComplement(t);
     const name = (h) => pal.find(([, x]) => x === h)?.[0] ?? 'added';
-    const origin = t.family === 'plate' ? `Palette ${t.plate}` : `Editorial palette ${src.title}`;
-    out += `### ${t.name}\n\n![${t.name}](${screenshotFile(t)})\n\n${origin}: ${t.palette.map(([n, h]) => `${n} \`${h}\``).join(', ')}`;
+    out += `### ${t.name}\n\n![${t.name}](${screenshotFile(t)})\n\n${origin ? origin.label : 'Palette'}: ${t.palette.map(([n, h]) => `${n} \`${h}\``).join(', ')}`;
+    if (t.adjustments?.length) out += `. Adjusted from the origin: ${adjustmentsText(t)}`;
     if (t.complement) out += `, plus ${t.complement[0]} \`${t.complement[1]}\` borrowed from the ${t.complement[2]} palette`;
     out += '\n\n| Part | Colour | Hex | Style |\n|---|---|---|---|\n';
     out += `| Background | ${name(t.ui.background)} | \`${t.ui.background}\` | |\n`;

@@ -61,20 +61,39 @@ Run the `npm run` commands from `mood-themes/` (except `shoot`).
 
 ## Add or change a theme
 
-At a high level; [`CLAUDE.md`](CLAUDE.md) has the full rules.
+At a high level; [`CLAUDE.md`](CLAUDE.md) has the full rules. Each step is marked **Required** or **Optional**.
 
-1. Read the palette on colorcombinations.org and copy its hex values by hand, exactly. Palette colours are never altered, rounded or "improved".
-2. Draft the theme and run `node scripts/tune-theme.mjs <draft.json>` from `mood-themes/` (the comment at the top of that script shows the draft shape). It works out the neutral colours and safe transparency values.
-3. Add the theme to `scripts/palettes.json` and to `contributes.themes` in `mood-themes/package.json`. Theme labels are `Mood Dark <mood>` or `Mood Light <mood>`.
-4. Run `npm run build`, `npm run gen:docs` and `npm run check`. The contrast check says which colour misses its limit.
-5. Record the palette in `SOURCES.md` (page URL and the date you read it), and for editorial palettes or borrowed colours in `mood-themes/THIRD_PARTY_NOTICES.md`. Update the hand-written theme lists in both READMEs.
-6. Re-shoot the screenshots. They need a full VS Code render, so they are made locally and never in CI:
+### About the colours
+- **Optional: start from colorcombinations.org.** The site has many good, tested colour combinations, but not all of them suit an editor. You can start from one, adjust it, or bring your own colours.
+- **Required: the owner reviews every new colour and every change to an existing one**, and decides whether it fits. Expect feedback. Tweaking a palette, for example to a warmer or softer background, is normal.
+- **Required: the automatic quality checks pass.** `npm run check` tells you which colour misses its limit (exact numbers are in [`CLAUDE.md`](CLAUDE.md), section 1):
+  - text contrast (every code colour, also on the current line and under a selection);
+  - code colours that look alike must differ in weight or style;
+  - the editor background is easy on the eyes: warm and not too bright for a light theme, and not pure black for a dark one.
+- **Required: only use colours you have the right to use.** We trust contributors on this, like any open source project.
+
+### Adding a theme
+1. **Optional:** read a palette on colorcombinations.org and copy its hex values by hand. Never scrape the site.
+2. **Optional:** draft the theme and run `node scripts/tune-theme.mjs <draft.json>` from `mood-themes/` (the comment at the top of that script shows the draft shape). It works out the neutral colours and safe transparency values.
+3. **Required:** add the theme to `scripts/palettes.json` and to `contributes.themes` in `mood-themes/package.json`. Theme labels are `Mood Dark <mood>` or `Mood Light <mood>`.
+4. **Required:** run `npm run build`, `npm run gen:docs` and `npm run check`.
+5. **Required:** update the hand-written theme lists in both READMEs.
+6. **Required if your colours came from a source (otherwise skip):** add an `origin` to the theme in `palettes.json` (`label`, `title` and the page `url`), then:
+   - add that URL and the date you read it to `SOURCES.md`;
+   - credit the original source or author in `mood-themes/THIRD_PARTY_NOTICES.md`. For a colorcombinations.org page that credit is already there. For anywhere else, add `credit` to the `origin` (the source or author's name) and use that same name in the notices file.
+
+   `npm run check` makes sure these agree with each other. Colours with no source need no record.
+7. **Required:** look at the theme in VS Code against the files in `mood-themes/samples/`, and check the diff view and terminal.
+8. **Optional:** re-shoot the screenshots. They need a full VS Code render, so they are made locally and never in CI, and a maintainer can do it for you:
    ```sh
    cd tools/screenshots
    npm install
    npx playwright install chromium   # first run only
    npm run shoot -- "Mood Dark Afterglow"   # a theme label; leave it out to shoot all themes
    ```
+
+### Changing the colours of an existing theme
+Edit that theme's entry in `scripts/palettes.json`, then run `npm run build`, `npm run gen:docs` and `npm run check`, and look at it in VS Code. If a colour no longer matches the palette it started from, add an `adjustments` entry (the colour's name, its original hex and why), so the credit stays honest. Never fix a failing contrast check by editing a palette colour without the owner's agreement; first try the role mapping, a font style or a current-line border. Re-shoot the screenshots for the theme if you can.
 
 ## What happens after you open a PR
 
@@ -98,8 +117,10 @@ You don't need to do anything for a release. When `feat` or `fix` PRs that touch
 
 These rules come from an earlier licensing review and are not legal advice. `npm run check` enforces the mechanical parts.
 
-- The extension is MIT. `mood-themes/THIRD_PARTY_NOTICES.md` credits mattdesl's MIT colour data and colorcombinations.org's palettes. Both licence files ship in the `.vsix`.
-- Copy hex values and names by hand from each palette page. Never scrape the site in bulk, copy its text, or use text, layouts or colour data from any printed colour book.
+- The extension is MIT. `mood-themes/THIRD_PARTY_NOTICES.md` credits mattdesl's MIT colour data and colorcombinations.org. Both licence files ship in the `.vsix`.
+- This work uses colour combinations from colorcombinations.org, or colours derived from them, and says so in the READMEs. The site says hex codes and colour names are free to use, also commercially, and asks for credit when its own palettes or writing are reused.
+- When you start from a colorcombinations.org palette, copy hex values and names by hand from the palette page. Never scrape the site in bulk, copy its text, or use text, layouts or colour data from any printed colour book.
+- Recording where colours came from is optional, unless a theme declares an `origin` in `palettes.json`. Then `SOURCES.md` must list its page URL and `THIRD_PARTY_NOTICES.md` must credit the original source or author (`origin.credit`; colorcombinations.org is already credited). `npm run check` verifies that the records agree, not that they are true: we trust contributors to bring only colours they may use. If you own colours that appear in a theme, open an issue and they will be removed.
 - The name, extension id and description must not use "Wada", "A Dictionary of Color Combinations", "Seigensha" or "official". Say "inspired by".
 - Keep the non-affiliation statement in the READMEs. The extension has no telemetry or network calls.
 

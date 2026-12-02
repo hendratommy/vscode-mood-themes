@@ -1,6 +1,6 @@
 # Sources
 
-A dated record of where each palette came from. Hexes are copied verbatim from each palette page and were read from the live site on **2026-11-29**, except Mood Light Wisteria and Mood Light Meadow, read on **2026-12-01**.
+A dated record of where a theme's colours started, kept when they came from a source. It is optional for colours with no source, but a theme that declares an `origin` in `palettes.json` must be listed here and credited in `mood-themes/THIRD_PARTY_NOTICES.md` (`npm run check` enforces both). It relies on contributors' honesty; if anyone owns colours used here, they can open an issue and the colours are removed. Colours may have been adjusted since; see `adjustments` in `mood-themes/scripts/palettes.json`. The hexes below were copied from each palette page and read from the live site on **2026-11-29**, except Mood Light Wisteria and Mood Light Meadow, read on **2026-12-01**.
 
 | Theme | Source | Page |
 |---|---|---|

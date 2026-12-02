@@ -3,7 +3,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { contrast, derive, deltaE, overHex, CVD_MODES, ROLES } from './color.mjs';
+import { backgroundProblems, contrast, derive, deltaE, overHex, CVD_MODES, ROLES } from './color.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { themes } = JSON.parse(readFileSync(join(root, 'scripts/palettes.json'), 'utf8'));
@@ -95,6 +95,7 @@ console.log('Contrast (bg = editor background, line = current line, sel = select
 console.log('Theme  Pair  ' + ROLES.map((r) => LABEL[r].padStart(8)).join(''));
 for (const t of themes) {
   const d = derive(t), ui = t.ui, exc = new Set(t.exceptions);
+  for (const problem of backgroundProblems(t)) fail(t.id, problem);
   const rows = { bg: [], line: [], sel: [] };
   for (const r of ROLES) {
     const c = t.tokens[r][0];
