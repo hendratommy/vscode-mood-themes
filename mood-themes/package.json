@@ -4,6 +4,7 @@
   "description": "Twelve colour themes named for their moods, built from traditional Japanese colour combinations.",
   "version": "0.5.0",
   "publisher": "hendratommy",
+  "icon": "icon.png",
   "license": "MIT",
   "repository": {
     "type": "git",
