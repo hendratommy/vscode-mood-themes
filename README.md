@@ -37,9 +37,15 @@ The themes come as one file, `mood-themes-<version>.vsix`, that installs all twe
 
 To update, install the newer `.vsix`. To remove the themes, uninstall **Mood Themes**.
 
-## Terminal colours for iTerm2
+## Also for your terminal: iTerm2 colours
 
-A matching **Mood Dark Afterglow** preset is in [`iterm2/`](iterm2/Mood%20Dark%20Afterglow.itermcolors); it isn't part of the `.vsix`. In iTerm2 choose **Settings → Profiles → Colors → Color Presets… → Import…**, then pick it from the same menu.
+Using iTerm2 on a Mac? **Mood Dark Afterglow** also comes as a free iTerm2 colour preset, so your terminal can match your editor. It uses the same palette, and keeps the usual colours for things like `git diff` and failing tests.
+
+1. Download [`Mood Dark Afterglow.itermcolors`](iterm2/Mood%20Dark%20Afterglow.itermcolors).
+2. In iTerm2, choose **Settings → Profiles → Colors → Color Presets… → Import…** and pick the file.
+3. Open the same **Color Presets…** menu and choose **Mood Dark Afterglow**.
+
+The preset is separate from the VS Code extension and is not part of the `.vsix`.
 
 ## Good to know
 
