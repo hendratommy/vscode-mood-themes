@@ -44,7 +44,7 @@ Run from `mood-themes/`:
 - Anything that widens distribution.
 
 ## Licensing
-- A theme whose colours start from a source declares it as `origin` in `palettes.json`. The check then requires the origin URL in `SOURCES.md` (with the date read) and the original source or author credited in `mood-themes/THIRD_PARTY_NOTICES.md`: `origin.credit` is required for any origin other than colorcombinations.org, which is already credited. A theme with no `origin` needs no record. Nothing verifies honesty; if someone owns colours in a theme, they open an issue and the colours are removed.
+- A theme whose colours start from a source declares it as `origin` in `palettes.json`. The check then requires the origin URL in `SOURCES.md` (with the date read) and the original source or author credited in `mood-themes/THIRD_PARTY_NOTICES.md`: every `origin` names its `credit` (the source or author, for example `colorcombinations.org`), and that name must appear in the notices. A theme with no `origin` needs no record. Nothing verifies honesty; if someone owns colours in a theme, they open an issue and the colours are removed.
 - When starting from a colorcombinations.org palette, copy its hex values and names by hand from the palette page. Never scrape the site in bulk or copy its text. Never use text, layouts or colour data from any printed colour book.
 - The name, extension id and description must not use "Wada", a book title or a claim to be official.
 

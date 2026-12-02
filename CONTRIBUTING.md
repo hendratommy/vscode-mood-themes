@@ -80,7 +80,7 @@ At a high level; [`CLAUDE.md`](CLAUDE.md) has the full rules. Each step is marke
 5. **Required:** update the hand-written theme lists in both READMEs.
 6. **Required if your colours came from a source (otherwise skip):** add an `origin` to the theme in `palettes.json` (`label`, `title` and the page `url`), then:
    - add that URL and the date you read it to `SOURCES.md`;
-   - credit the original source or author in `mood-themes/THIRD_PARTY_NOTICES.md`. For a colorcombinations.org page that credit is already there. For anywhere else, add `credit` to the `origin` (the source or author's name) and use that same name in the notices file.
+   - credit the original source or author in `mood-themes/THIRD_PARTY_NOTICES.md`. Add `credit` to the `origin` (the source or author's name, for example `colorcombinations.org`) and use that same name in the notices file. colorcombinations.org is already in it.
 
    `npm run check` makes sure these agree with each other. Colours with no source need no record.
 7. **Required:** look at the theme in VS Code against the files in `mood-themes/samples/`, and check the diff view and terminal.
@@ -120,7 +120,7 @@ These rules come from an earlier licensing review and are not legal advice. `npm
 - The extension is MIT. `mood-themes/THIRD_PARTY_NOTICES.md` credits mattdesl's MIT colour data and colorcombinations.org. Both licence files ship in the `.vsix`.
 - This work uses colour combinations from colorcombinations.org, or colours derived from them, and says so in the READMEs. The site says hex codes and colour names are free to use, also commercially, and asks for credit when its own palettes or writing are reused.
 - When you start from a colorcombinations.org palette, copy hex values and names by hand from the palette page. Never scrape the site in bulk, copy its text, or use text, layouts or colour data from any printed colour book.
-- Recording where colours came from is optional, unless a theme declares an `origin` in `palettes.json`. Then `SOURCES.md` must list its page URL and `THIRD_PARTY_NOTICES.md` must credit the original source or author (`origin.credit`; colorcombinations.org is already credited). `npm run check` verifies that the records agree, not that they are true: we trust contributors to bring only colours they may use. If you own colours that appear in a theme, open an issue and they will be removed.
+- Recording where colours came from is optional, unless a theme declares an `origin` in `palettes.json`. Then `SOURCES.md` must list its page URL and `THIRD_PARTY_NOTICES.md` must credit the original source or author (the `credit` you give the `origin`; colorcombinations.org is already in the notices). `npm run check` verifies that the records agree, not that they are true: we trust contributors to bring only colours they may use. If you own colours that appear in a theme, open an issue and they will be removed.
 - The name, extension id and description must not use "Wada", "A Dictionary of Color Combinations", "Seigensha" or "official". Say "inspired by".
 - Keep the non-affiliation statement in the READMEs. The extension has no telemetry or network calls.
 

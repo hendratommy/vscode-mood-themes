@@ -12,14 +12,12 @@ export function checkLicensing({ themes, sources, notices, vscodeignore, pkg, fi
   const failures = [];
   for (const t of themes) {
     // A palette's origin is optional and cannot be verified here. A theme that declares one must be recorded in
-    // SOURCES.md and credit its original source or author in THIRD_PARTY_NOTICES.md, so the declaration and the
-    // records agree. colorcombinations.org origins are credited as "colorcombinations.org"; any other origin names
-    // its source or author in `origin.credit`.
+    // SOURCES.md and must name its original source or author in `origin.credit`, who must be credited in
+    // THIRD_PARTY_NOTICES.md, so the declaration and the records agree.
     if (t.origin) {
       if (!sources.includes(t.origin.url)) failures.push(`${t.id}: origin ${t.origin.url} is missing from SOURCES.md`);
-      const credit = t.origin.credit ?? (/(^|\.)colorcombinations\.org\//.test(new URL(t.origin.url).host + '/') ? 'colorcombinations.org' : '');
-      if (!credit) failures.push(`${t.id}: origin ${t.origin.url} needs a \`credit\` (its source or author) in palettes.json`);
-      else if (!notices.includes(credit)) failures.push(`${t.id}: "${credit}" is not credited in THIRD_PARTY_NOTICES.md`);
+      if (!t.origin.credit) failures.push(`${t.id}: origin ${t.origin.url} needs a \`credit\` (its source or author) in palettes.json`);
+      else if (!notices.includes(t.origin.credit)) failures.push(`${t.id}: "${t.origin.credit}" is not credited in THIRD_PARTY_NOTICES.md`);
     }
     if (t.complement) {
       const src = t.complement[2];
