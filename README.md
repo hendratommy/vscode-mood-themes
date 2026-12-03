@@ -29,13 +29,16 @@ Twelve colour themes for VS Code, six dark and six light, inspired by traditiona
 
 ## Install
 
-The themes come as one file, `mood-themes-<version>.vsix`, that installs all twelve. They are not on the VS Code Marketplace yet.
+Get **Mood Themes** from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=hendratommy.mood-themes). One install gives you all twelve themes.
 
-1. Download the `.vsix` from the [latest release](https://github.com/hendratommy/vscode-mood-themes/releases/latest).
-2. In VS Code, open the **Extensions** view, choose **⋯ → Install from VSIX…** and pick the file. Or run `code --install-extension mood-themes-<version>.vsix` in a terminal.
-3. Open the Command Palette (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>), run **Preferences: Color Theme** and pick a theme, for example "Mood Dark Ember" or "Mood Light Hearth".
+1. Install it, either way:
+   - In VS Code, open the **Extensions** view, search for **Mood Themes** and click **Install**.
+   - Or run this in a terminal: `code --install-extension hendratommy.mood-themes`
+2. Open the Command Palette (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>), run **Preferences: Color Theme** and pick a theme, for example "Mood Dark Ember" or "Mood Light Hearth".
 
-To update, install the newer `.vsix`. To remove the themes, uninstall **Mood Themes**.
+VS Code updates the themes for you. To remove them, uninstall **Mood Themes**.
+
+Want a specific version? Download its `.vsix` from the [latest GitHub Release](https://github.com/hendratommy/vscode-mood-themes/releases/latest), then run `code --install-extension mood-themes-<version>.vsix`, or choose **⋯ → Install from VSIX…** in the Extensions view.
 
 ## Also for your terminal: iTerm2 colours
 

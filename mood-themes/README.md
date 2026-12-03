@@ -23,9 +23,9 @@ Afterglow (dark) and Hearth (light) are the recommended pair.
 
 ## Install
 
-After installing the extension, open the Command Palette (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>), run **Preferences: Color Theme** and pick a theme by its mood.
+After installing, open the Command Palette (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>), run **Preferences: Color Theme** and pick a theme by its mood.
 
-If you have the `.vsix` file from the [latest GitHub Release](https://github.com/hendratommy/vscode-mood-themes/releases/latest), open the Extensions view, choose **⋯ → Install from VSIX…** and pick it. Or run:
+Need a specific version? Download its `.vsix` from the [GitHub Releases page](https://github.com/hendratommy/vscode-mood-themes/releases), then open the Extensions view, choose **⋯ → Install from VSIX…** and pick it. Or run:
 
 ```sh
 code --install-extension mood-themes-<version>.vsix
