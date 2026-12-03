@@ -21,16 +21,18 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
-      - name: Check the title is a Conventional Commit
-        # The title is untrusted input: it reaches the shell only through env.
+      - name: Check the title and that no AI session link is in the title or description
+        # The title and description are untrusted input: they reach the shell only through env.
         # The bot exemption keys on the PR author, not the actor: an owner's
         # "Update branch" click makes the owner the actor of a Dependabot PR.
         # Only GitHub Apps have logins ending in [bot].
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
           AUTHOR: ${{ github.event.pull_request.user.login }}
         run: |
           case "$AUTHOR" in
             *'[bot]') node .github/scripts/check-pr-title.mjs "$PR_TITLE" --max-length 120 ;;
             *) node .github/scripts/check-pr-title.mjs "$PR_TITLE" ;;
           esac
+          node .github/scripts/check-no-session-link.mjs

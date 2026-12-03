@@ -29,7 +29,7 @@
     "check": "node scripts/check-contrast.mjs && node scripts/check-licensing.mjs && node scripts/gen-docs.mjs --check && node scripts/gen-iterm.mjs --check",
     "gen:docs": "node scripts/gen-docs.mjs --write",
     "gen:iterm": "node scripts/gen-iterm.mjs --write",
-    "test": "node --test scripts/check-licensing.test.mjs scripts/gen-docs.test.mjs scripts/gen-iterm.test.mjs scripts/themes.test.mjs ../.github/scripts/check-pr-title.test.mjs ../.github/scripts/governance.test.mjs",
+    "test": "node --test scripts/check-licensing.test.mjs scripts/gen-docs.test.mjs scripts/gen-iterm.test.mjs scripts/themes.test.mjs ../.github/scripts/check-pr-title.test.mjs ../.github/scripts/check-no-session-link.test.mjs ../.github/scripts/governance.test.mjs",
     "package": "npm run build && npm run check && vsce package"
   },
   "devDependencies": {
