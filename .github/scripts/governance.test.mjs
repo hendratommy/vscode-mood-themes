@@ -108,6 +108,7 @@ test('PR event data reaches the shell only through env', () => {
   const text = readWorkflow('pr-title.yml');
   const allowed = [
     ['title', 'PR_TITLE'],
+    ['body', 'PR_BODY'],
     ['user\\.login', 'AUTHOR'],
   ];
   for (const [field, envName] of allowed) {
@@ -118,6 +119,12 @@ test('PR event data reaches the shell only through env', () => {
         `pr-title.yml:${n}: pull_request.${field} may only be set as ${envName} in env:`);
     }
   }
+});
+
+test('pr-title.yml fails a PR whose title or description carries an AI session link', () => {
+  const text = readWorkflow('pr-title.yml');
+  assert.match(text, /^\s+node \.github\/scripts\/check-no-session-link\.mjs\s*$/m, 'pr-title.yml must run check-no-session-link.mjs');
+  assert.match(text, /pull_request\.body/, 'pr-title.yml must pass the description in as PR_BODY');
 });
 
 test('the PR-title bot exemption keys on the PR author, not the actor', () => {

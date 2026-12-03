@@ -102,7 +102,7 @@ CI runs automatically. These checks must pass before a PR can merge:
 | Check | What it does |
 |---|---|
 | `test` | runs `npm test`, rebuilds the themes (nothing may change), then `npm run package` |
-| `pr-title` | checks the title shape above |
+| `pr-title` | checks the title shape above, and that the title and description contain no AI session link |
 | `lint-workflows` | checks the workflow files for mistakes |
 | `secret-scan` | looks for committed passwords and tokens |
 | `dependency-review` | flags risky dependency changes |
