@@ -3,7 +3,7 @@
 [![CI](https://github.com/hendratommy/vscode-mood-themes/actions/workflows/ci.yml/badge.svg)](https://github.com/hendratommy/vscode-mood-themes/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/hendratommy/vscode-mood-themes)](https://github.com/hendratommy/vscode-mood-themes/releases/latest)
 
-Twelve colour themes for VS Code, six dark and six light, inspired by traditional Japanese colour harmony. Each is built from a small palette on [colorcombinations.org](https://colorcombinations.org), used exactly as published. The only additions are quiet neutrals for plain text, comments and the window around your code. All credit due to [colorcombinations.org](https://colorcombinations.org).
+Twelve colour themes for VS Code, six dark and six light, inspired by traditional Japanese colour harmony. Each is built from a small palette on [colorcombinations.org](https://colorcombinations.org), used exactly as published. The only additions are quiet neutrals for plain text, comments and the window around your code. Full credit for the colour combinations goes to [colorcombinations.org](https://colorcombinations.org).
 
 <p>
   <img src="screenshots/dark-afterglow.png" alt="Mood Dark Afterglow" width="49%">
