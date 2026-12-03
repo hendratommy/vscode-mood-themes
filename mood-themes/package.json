@@ -2,7 +2,7 @@
   "name": "mood-themes",
   "displayName": "Mood Themes",
   "description": "Twelve colour themes named for their moods, built from traditional Japanese colour combinations.",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "publisher": "hendratommy",
   "icon": "icon.png",
   "galleryBanner": {

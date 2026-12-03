@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/hendratommy/vscode-mood-themes/compare/v0.6.0...v0.7.0) (2026-12-03)
+
+
+### Features
+
+* polish the Marketplace listing ([#11](https://github.com/hendratommy/vscode-mood-themes/issues/11)) ([9162933](https://github.com/hendratommy/vscode-mood-themes/commit/9162933a5a067e384cbd24e1c7d2492b43c5bb97))
+
 ## [0.6.0](https://github.com/hendratommy/vscode-mood-themes/compare/v0.5.0...v0.6.0) (2026-12-03)
 
 
