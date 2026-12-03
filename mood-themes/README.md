@@ -21,6 +21,10 @@ Twelve colour themes for VS Code, six dark and six light, inspired by traditiona
 
 Afterglow (dark) and Hearth (light) are the recommended pair.
 
+![Mood Dark Afterglow](https://raw.githubusercontent.com/hendratommy/vscode-mood-themes/main/screenshots/dark-afterglow.png)
+
+![Mood Light Hearth](https://raw.githubusercontent.com/hendratommy/vscode-mood-themes/main/screenshots/light-hearth.png)
+
 ## Install
 
 After installing, open the Command Palette (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>), run **Preferences: Color Theme** and pick a theme by its mood.
