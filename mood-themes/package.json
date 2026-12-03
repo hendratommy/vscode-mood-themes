@@ -2,7 +2,7 @@
   "name": "mood-themes",
   "displayName": "Mood Themes",
   "description": "Twelve colour themes named for their moods, built from traditional Japanese colour combinations.",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "publisher": "hendratommy",
   "icon": "icon.png",
   "license": "MIT",
@@ -41,18 +41,66 @@
   },
   "contributes": {
     "themes": [
-      { "label": "Mood Dark Afterglow", "uiTheme": "vs-dark", "path": "./themes/dark-afterglow-color-theme.json" },
-      { "label": "Mood Dark Lantern", "uiTheme": "vs-dark", "path": "./themes/dark-lantern-color-theme.json" },
-      { "label": "Mood Dark Harbour", "uiTheme": "vs-dark", "path": "./themes/dark-harbour-color-theme.json" },
-      { "label": "Mood Dark Ember", "uiTheme": "vs-dark", "path": "./themes/dark-ember-color-theme.json" },
-      { "label": "Mood Dark Study", "uiTheme": "vs-dark", "path": "./themes/dark-study-color-theme.json" },
-      { "label": "Mood Dark Persimmon", "uiTheme": "vs-dark", "path": "./themes/dark-persimmon-color-theme.json" },
-      { "label": "Mood Light Hearth", "uiTheme": "vs", "path": "./themes/light-hearth-color-theme.json" },
-      { "label": "Mood Light Inkwell", "uiTheme": "vs", "path": "./themes/light-inkwell-color-theme.json" },
-      { "label": "Mood Light Dyehouse", "uiTheme": "vs", "path": "./themes/light-dyehouse-color-theme.json" },
-      { "label": "Mood Light Harvest", "uiTheme": "vs", "path": "./themes/light-harvest-color-theme.json" },
-      { "label": "Mood Light Wisteria", "uiTheme": "vs", "path": "./themes/light-wisteria-color-theme.json" },
-      { "label": "Mood Light Meadow", "uiTheme": "vs", "path": "./themes/light-meadow-color-theme.json" }
+      {
+        "label": "Mood Dark Afterglow",
+        "uiTheme": "vs-dark",
+        "path": "./themes/dark-afterglow-color-theme.json"
+      },
+      {
+        "label": "Mood Dark Lantern",
+        "uiTheme": "vs-dark",
+        "path": "./themes/dark-lantern-color-theme.json"
+      },
+      {
+        "label": "Mood Dark Harbour",
+        "uiTheme": "vs-dark",
+        "path": "./themes/dark-harbour-color-theme.json"
+      },
+      {
+        "label": "Mood Dark Ember",
+        "uiTheme": "vs-dark",
+        "path": "./themes/dark-ember-color-theme.json"
+      },
+      {
+        "label": "Mood Dark Study",
+        "uiTheme": "vs-dark",
+        "path": "./themes/dark-study-color-theme.json"
+      },
+      {
+        "label": "Mood Dark Persimmon",
+        "uiTheme": "vs-dark",
+        "path": "./themes/dark-persimmon-color-theme.json"
+      },
+      {
+        "label": "Mood Light Hearth",
+        "uiTheme": "vs",
+        "path": "./themes/light-hearth-color-theme.json"
+      },
+      {
+        "label": "Mood Light Inkwell",
+        "uiTheme": "vs",
+        "path": "./themes/light-inkwell-color-theme.json"
+      },
+      {
+        "label": "Mood Light Dyehouse",
+        "uiTheme": "vs",
+        "path": "./themes/light-dyehouse-color-theme.json"
+      },
+      {
+        "label": "Mood Light Harvest",
+        "uiTheme": "vs",
+        "path": "./themes/light-harvest-color-theme.json"
+      },
+      {
+        "label": "Mood Light Wisteria",
+        "uiTheme": "vs",
+        "path": "./themes/light-wisteria-color-theme.json"
+      },
+      {
+        "label": "Mood Light Meadow",
+        "uiTheme": "vs",
+        "path": "./themes/light-meadow-color-theme.json"
+      }
     ]
   }
 }

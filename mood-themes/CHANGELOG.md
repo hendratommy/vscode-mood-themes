@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/hendratommy/vscode-mood-themes/compare/v0.5.0...v0.6.0) (2026-12-03)
+
+
+### Features
+
+* add homepage and issue links to the Marketplace listing ([#9](https://github.com/hendratommy/vscode-mood-themes/issues/9)) ([8b5cbf6](https://github.com/hendratommy/vscode-mood-themes/commit/8b5cbf659ddf025f8fb469e50daeb5529a635af9))
+
 ## 0.5.0 (2026-12-02)
 
 - Added two light themes on natural washi paper: **Light Wisteria** (wisteria purple and ink black, with a quiet grey line) and **Light Meadow** (crimson and ink black, with a spring-green line and a paper-white status bar with a crimson rule). Code colours reach 6.7:1 on the editor background.
