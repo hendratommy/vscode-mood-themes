@@ -1,47 +1,36 @@
-# Mood Themes
-
-Twelve colour themes for VS Code, six dark and six light, inspired by traditional Japanese colour harmony. Each is built from a small palette on [colorcombinations.org](https://colorcombinations.org), used exactly as published. The dark themes use its numbered colour combinations. The light themes use its editorial palettes of traditional dye colours, set on washi-white paper. The only additions are quiet neutrals for plain text, comments and the window around your code.
-
-## Themes
-
-| Theme | Source | Colours |
-|---|---|---|
-| Mood Dark Afterglow | Palette 276 | Eosine Pink, Seashell Pink, Yellow Green, Black |
-| Mood Dark Lantern | Palette 323 | Cinnamon Buff, Citron Yellow, Madder Brown, Black |
-| Mood Dark Harbour | Palette 255 | Raw Sienna, Pyrite Yellow, Calamine Blue, Black |
-| Mood Dark Ember | Palette 298 | Raw Sienna, Lemon Yellow, Peach Red, Black |
-| Mood Dark Study | Palette 279 | Raw Sienna, Vinaceous Cinnamon, Ecru, Dark Tyrian Blue |
-| Mood Dark Persimmon | Palette 256 | Vinaceous Cinnamon, Orange, Dull Viridian Green, Black |
-| Mood Light Hearth | Crimson Lake & Pine | Enji, Matsuba, Kinari, Kogane |
-| Mood Light Inkwell | Crimson & Navy | Kurenai, Kon, Gofun |
-| Mood Light Dyehouse | Turmeric & Indigo | Ukon, Ai, Kinari, plus Kuri |
-| Mood Light Harvest | Kerria Gold & Chestnut | Yamabuki, Kuri, Kinari, plus Ruri |
-| Mood Light Wisteria | Edo Purple & Mouse Grey | Edo-murasaki, Nezumi, Sumi, Kinari |
-| Mood Light Meadow | Spring Green & Ink | Moegi, Sumi, Kinari, plus Enji |
-
-Afterglow (dark) and Hearth (light) are the recommended pair.
+Twelve colour themes for VS Code, six dark and six light, inspired by traditional Japanese colour harmony. Each is built from a small palette on [colorcombinations.org](https://colorcombinations.org), used exactly as published. The dark themes use its numbered colour combinations. The light themes use its editorial palettes of traditional dye colours, set on washi-white paper. The only additions are quiet neutrals for plain text, comments and the window around your code. All credit due to [colorcombinations.org](https://colorcombinations.org).
 
 ![Mood Dark Afterglow](https://raw.githubusercontent.com/hendratommy/vscode-mood-themes/main/screenshots/dark-afterglow.png)
 
 ![Mood Light Hearth](https://raw.githubusercontent.com/hendratommy/vscode-mood-themes/main/screenshots/light-hearth.png)
 
-## Install
+Afterglow (dark) and Hearth (light) are the recommended pair.
 
-After installing, open the Command Palette (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>), run **Preferences: Color Theme** and pick a theme by its mood.
+## Pick your mood
 
-Need a specific version? Download its `.vsix` from the [GitHub Releases page](https://github.com/hendratommy/vscode-mood-themes/releases), then open the Extensions view, choose **⋯ → Install from VSIX…** and pick it. Or run:
+**Dark**
 
-```sh
-code --install-extension mood-themes-<version>.vsix
-```
+- **Mood Dark Afterglow**: soft pink, peach and green, glowing on black.
+- **Mood Dark Lantern**: warm amber and olive-yellow on black, like lamplight.
+- **Mood Dark Harbour**: earthy sienna and gold, with a cool aqua accent.
+- **Mood Dark Ember**: fiery red-orange and bright lemon on black.
+- **Mood Dark Study**: warm cinnamon and ecru on deep blue.
+- **Mood Dark Persimmon**: peach and orange, with a deep green accent.
 
-## Screenshots
+**Light**
 
-Screenshots of every theme are in the [GitHub repository](https://github.com/hendratommy/vscode-mood-themes#readme).
+- **Mood Light Hearth**: crimson and pine with gold touches on warm off-white.
+- **Mood Light Inkwell**: crimson and navy ink on soft white.
+- **Mood Light Dyehouse**: turmeric, indigo and chestnut on warm paper.
+- **Mood Light Harvest**: kerria gold and chestnut, with a blue accent.
+- **Mood Light Wisteria**: quiet purple and ink black, with a soft grey.
+- **Mood Light Meadow**: spring green and ink, with a crimson accent.
 
-## Also for your terminal: iTerm2 colours
+## Get started
 
-Using iTerm2 on a Mac? There is a free matching colour preset, **Mood Dark Afterglow**, so your terminal can share the editor's look. Git diffs, test failures and `ls` colours keep their usual meaning. It is not part of this extension: [download it from the repository](https://github.com/hendratommy/vscode-mood-themes/blob/main/iterm2/Mood%20Dark%20Afterglow.itermcolors) and import it in iTerm2 under **Settings → Profiles → Colors → Color Presets… → Import…**.
+1. Open the Command Palette (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>).
+2. Run **Preferences: Color Theme**.
+3. Pick a theme by its mood.
 
 ## Easy on the eyes
 
@@ -51,16 +40,16 @@ Using iTerm2 on a Mac? There is a free matching colour preset, **Mood Dark After
 - Error, diff, git and terminal colours keep VS Code's defaults, so red still means failure.
 - TypeScript and Python are coloured consistently with other languages.
 
-## Cautions
+## Good to know
 
 - Each palette has only a few colours, so **bold** (keywords) and *italic* (types, comments) help tell code apart.
 - With red-green colour blindness, Ember's peach red and raw sienna, Study's cinnamon and ecru, and Hearth's crimson and pine look alike. In each, the look-alike parts of code differ in weight or shape.
-- Ember's lemon yellow is very bright on black, so it's used only for function names.
+- Ember's lemon yellow is very bright on black, so it is used only for function names.
 - The hex values are digital approximations of printed plates and traditional dyes, so screens may look more vivid than paper.
 
-## Contributing
+## Also for your terminal: iTerm2 colours
 
-Want to fix a colour or add a theme? See [CONTRIBUTING.md](https://github.com/hendratommy/vscode-mood-themes/blob/main/CONTRIBUTING.md) in the repository.
+Using iTerm2 on a Mac? There is a free matching colour preset, **Mood Dark Afterglow**, so your terminal can share the editor's look. Git diffs, test failures and `ls` colours keep their usual meaning. It is not part of this extension: [download it from the repository](https://github.com/hendratommy/vscode-mood-themes/blob/main/iterm2/Mood%20Dark%20Afterglow.itermcolors) and import it in iTerm2 under **Settings → Profiles → Colors → Color Presets… → Import…**.
 
 ## Credits & License
 
@@ -69,3 +58,5 @@ This work uses colour combinations from [colorcombinations.org](https://colorcom
 This extension is an independent project and is not affiliated with or endorsed by colorcombinations.org.
 
 Licensed under the [MIT License](LICENSE). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Found a problem or want a theme tweaked? Open an issue on [GitHub](https://github.com/hendratommy/vscode-mood-themes/issues).
